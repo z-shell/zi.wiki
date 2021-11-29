@@ -1,10 +1,10 @@
-## What Is A Zsh Plugin?
+### What Is A Zsh Plugin?
 
-Historically, Zsh plugins were first defined by Oh My Zsh. They provide for a
+Historically, Zsh plugins were first defined by [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh). They provide for a
 way to package together files that extend or configure the shell’s functionality
 in a particular way.
 
-At a simple level, a plugin:
+***
 
 1. Has its directory added to `$fpath` ([**Zsh
    documentation**](http://zsh.sourceforge.net/Doc/Release/Functions.html#Autoloading-Functions)).
