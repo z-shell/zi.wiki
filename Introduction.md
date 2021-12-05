@@ -1,4 +1,5 @@
-# Introduction
+<details>
+<summary> Introduction </summary>
 
 In the document below you’ll find out how to:
 
@@ -396,6 +397,8 @@ Turbo mode.
 **See also Wiki on [multiple prompts](../Multiple-prompts/).** It contains a
 more real-world examples of a multi-prompt setup, which is being close to what
 the author uses in own setup.
+
+</details>
 
 # The For-Syntax
 
