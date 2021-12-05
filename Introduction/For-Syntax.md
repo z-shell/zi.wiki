@@ -1,5 +1,3 @@
-# The For-Syntax
-
 ## Introduction
 
 The [Introduction](../Introduction/) covers the classic ZI invocation
