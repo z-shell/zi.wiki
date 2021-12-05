@@ -1,1 +1,3 @@
-Welcome to the zi wiki!
+- [Introduction](Intro.md)
+- [The For Syntax](For-Syntax.md)
+- [ZI Packages](ZI-Packages.md)
