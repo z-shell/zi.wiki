@@ -1,3 +1,5 @@
+## Introduction
+
 The [Introduction](Introduction/) covers the classic ZI invocation syntax, which is:
 
 ```zsh
