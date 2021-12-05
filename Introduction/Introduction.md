@@ -10,7 +10,7 @@ In the document below you’ll find out how to:
 
 and much more.
 
-## Basic Plugin Loading
+# Basic Plugin Loading
 
 ```zsh
 zi load z-shell/H-S-MW
@@ -25,7 +25,7 @@ and to unload it.
 !!!note
 **In Turbo mode the slowdown caused by tracking is negligible.**
 
-## Oh My Zsh, Prezto
+# Oh My Zsh, Prezto
 
 To load Oh My Zsh and Prezto plugins, use `snippet` feature. Snippets are single
 files downloaded by `curl`, `wget`, etc. (an automatic detection of the download
@@ -54,14 +54,14 @@ zi ice svn
 zi snippet PZT::modules/docker
 ```
 
-## Snippets and Performance
+# Snippets and Performance
 
 Using `curl`, `wget`, etc. along with Subversion allows to almost completely
 avoid code dedicated to Oh My Zsh and Prezto, and also to other frameworks. This
 gives profits in performance of `ZI`, it is really fast and also compact
 (causing low memory footprint and short loading time).
 
-## Some Ice-Modifiers
+# Some Ice-Modifiers
 
 The command `zi ice` provides ice-modifiers for single next command (see
 the README subsection
@@ -85,7 +85,7 @@ recognized) . This way editors like `vim` and `emacs` and also
 `zsh-users/zsh-syntax-highlighting` and `z-shell/fast-syntax-highlighting` will
 highlight contents of ice-modifiers.
 
-## as"program"
+# as"program"
 
 A plugin might not be a file for sourcing, but a command to be added to `$PATH`.
 To obtain this effect, use ice-modifier `as` with value `program` (or an alias
@@ -106,7 +106,7 @@ i.e. to `httpstat`. Other ice-mod exists, `mv`, which works like `cp` but
 being run when the plugin or snippet is being _installed_. To test them
 again first delete the plugin or snippet by `zi delete PZT::modules/osx` (for example).**
 
-## atpull"…"
+# atpull"…"
 
 Copying file is safe for doing later updates – original files of repository are
 unmodified and `Git` will report no conflicts. However, `mv` also can be used,
@@ -133,7 +133,7 @@ into the plugin's contents without blocking the ability to update it with `git`
 **For exclamation mark to not be expanded by Zsh in interactive session, use
 `'…'` not `"…"` to enclose contents of `atpull` ice-mod.**
 
-## Snippets-Commands
+# Snippets-Commands
 
 Commands can also be added to `$PATH` using **snippets**. For example:
 
@@ -149,7 +149,7 @@ zi snippet \
 `atpull'!svn revert'`. There’s also `atinit` ice-mod, executed before each
 loading of plugin or snippet.
 
-## Snippets-Completions
+# Snippets-Completions
 
 By using the `as''` ice-mod with value `completion` you can point the `snippet`
 subcommand directly to a completion file, e.g.:
@@ -159,7 +159,7 @@ zi ice as"completion"
 zi snippet https://github.com/docker/cli/blob/master/contrib/completion/zsh/_docker
 ```
 
-## Completion Management
+# Completion Management
 
 ZI allows to disable and enable each completion in every plugin. Try
 installing a popular plugin that provides completions:
@@ -180,7 +180,7 @@ zi cuninstall zsh-users/zsh-completions # uninstall
 zi creinstall zsh-users/zsh-completions # install
 ```
 
-### Listing Completions
+# Listing Completions
 
 !!!note
 **`zi` is an alias that can be used in interactive sessions.**
@@ -215,7 +215,7 @@ console, dad, debuild, dget, dhcpcd, diana zsh-users/zsh-completions
 ...
 ```
 
-### Enabling and Disabling Completions
+# Enabling and Disabling Completions
 
 Completions can be disabled, so that e.g. original Zsh completion will be used.
 The commands are very basic, they only need completion **name**:
@@ -235,7 +235,7 @@ they are installed:
 
 This sums up to complete control over completions.
 
-## Subversion for Subdirectories
+# Subversion for Subdirectories
 
 In general, to use **subdirectories** of Github projects as snippets add
 `/trunk/{path-to-dir}` to URL, for example:
@@ -253,7 +253,7 @@ zi snippet PZT::modules/docker
 
 Snippets too have completions installed by default, like plugins.
 
-## Turbo Mode (Zsh \>= 5.3)
+# Turbo Mode (Zsh \>= 5.3)
 
 The ice-mod `wait` allows the user postponing loading of a plugin to the moment
 when the processing of `.zshrc` is finished and the first prompt is being shown.
@@ -307,7 +307,7 @@ the plugin.
 The ice `lucid` causes the under-prompt message saying `Loaded zsh-users/zsh-autosuggestions` that normally appears for every Turbo-loaded
 plugin to not show.
 
-### A Quick Glance At The [For-Syntax](https://z-shell-github.io/zi/wiki/For-Syntax/)
+# A Quick Glance At The [For-Syntax](https://z-shell-github.io/zi/wiki/For-Syntax/)
 
 This introduction is based on the classic, two-command syntax (`zi ice …; zi load/light/snippet …`) of ZI. However, there's also available a
 recently added so-called _for-syntax_. It is a right moment to take a glance at
@@ -326,7 +326,7 @@ files](https://z-shell.github.io/zi/wiki/Sourcing-multiple-files/). For more
 information refer to the page dedicated to the new syntax
 ([here](https://z-shell.github.io/zi/wiki/For-Syntax/)).
 
-### Turbo-Loading Sophisticated Prompts
+# Turbo-Loading Sophisticated Prompts
 
 For some, mostly advanced themes the initialization of the prompt is being done
 in a `precmd`-hook, i.e.; in a function that's gets called before each prompt.
@@ -359,7 +359,7 @@ The exclamation mark in `atload'!…'` is to track the functions allowing the
 plugin to be unloaded, as described [here](../atload-and-other-at-ices/). It
 might be useful for the multi-prompt setup described next.
 
-## Automatic Load/Unload on Condition
+# Automatic Load/Unload on Condition
 
 Ices `load` and `unload` allow to define when you want plugins active or
 unactive. For example:

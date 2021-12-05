@@ -1,4 +1,4 @@
-## Introduction
+# Introduction
 
 The [Introduction](../Introduction/) covers the classic ZI invocation
 syntax, which is:
@@ -26,7 +26,7 @@ Above single command installs 6 plugins (Git extension-packages), with the base
 ices `as"null" wait"3" lucid` that are common to all of the plugins and
 6 plugin-specific add-on ices.
 
-## A Few Remarks
+# A Few Remarks
 
 - The syntax automatically detects if the object is a snippet or a plugin, by
   checking if the object is an URL, i.e.: if it starts with `http*://` or
@@ -38,7 +38,7 @@ ices `as"null" wait"3" lucid` that are common to all of the plugins and
   `@`, e.g.: `@sharkdp/fd` (collides with the `sh` ice, ZI will take the
   plugin name as `sh"arkdp/fd"`), see the next section for an example.
 
-## Examples
+# Examples
 
 Load a few useful binary (i.e.: binary packages from the GitHub Releases) utils:
 
