@@ -1,3 +1,4 @@
+<<<<<<< HEAD:Introduction.md
 In the document below you’ll find out how to:
 
 - use Oh My Zsh and Prezto,
@@ -625,3 +626,6 @@ which as of `2021-11-11` include:
 4. Commit and push.
 
 That's all!
+=======
+# Home
+>>>>>>> 74f268c (	modified:   Home.md):Home.md
