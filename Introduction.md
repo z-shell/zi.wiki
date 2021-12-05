@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 
 In the document below you’ll find out how to:
 
@@ -12,7 +12,7 @@ In the document below you’ll find out how to:
 
 and much more.
 
-## Basic Plugin Loading
+### Basic Plugin Loading
 
 ```zsh
 zi load z-shell/H-S-MW
