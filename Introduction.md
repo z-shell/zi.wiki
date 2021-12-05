@@ -1,5 +1,3 @@
-# Introduction
-
 In the document below you’ll find out how to:
 
 - use Oh My Zsh and Prezto,
