@@ -2,7 +2,7 @@
   - [Introduction](Introduction)
     - [For-Syntax](For-Syntax)
     - [ZI-Packages](ZI-Packages)
-  - [Ice Modifiers](Ice Modifiers)
+  - [Ice Modifiers](Ice-Modifiers)
     - [Alternate Ice Syntax](Alternate-Ice-Syntax)
     - [Nickname a Plugin or Snippet](id-as)
     - [Loading Plugins From Private Repositories](Private-Repositories)
