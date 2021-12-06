@@ -4,9 +4,14 @@
   - [How to Use](How-to-Use)
 - [Introduction](Introduction)
   - [For Syntax](For-Syntax)
-  - [ZI Packages](ZI-Packages)
-  <details>
-    <summary> ZI Extensions </summary>
+
+    <details>
+    <summary>ZI Packages </summary>
+
+    - [ZI Packages](ZI-Packages)
+    </details>
+    <details>
+    <summary>ZI Extensions </summary>
 
     - [Annexes](Annexes)
       - [z-a-bin-gem-node](z-a-bin-gem-node)
