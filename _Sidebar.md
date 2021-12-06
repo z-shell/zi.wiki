@@ -1,6 +1,6 @@
 - [Home](Home)
-  - [Usage](Usage)
 - [Introduction](Introduction)
+  - [Usage](Usage)
   - [For-Syntax](For-Syntax)
   - [ZI-Packages](ZI-Packages)
 - [Ice Modifiers](Ice-Modifiers)
