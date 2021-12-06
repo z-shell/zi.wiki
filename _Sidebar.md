@@ -2,6 +2,7 @@
   - [About](About)
   - [Usage](Usage)
   - [How to Use](How-to-Use)
+  - [ZI Commands](ZI-Commands)
 - [Introduction](Introduction)
   - [For Syntax](For-Syntax)
 
