@@ -1,3 +1,6 @@
+<details open="open">
+<summary>Home</summary>
+
 * [Home](Home)
 * [Introduction](Introduction)
 * [Usage](Usage)
@@ -5,6 +8,8 @@
 * [How to Use](How-to-Use)
 * [Commands](ZI-Commands)
 * [Hints & Tips](Hints-&-Tips)
+
+</details>
 
   <details open="open">
   <summary>  Ice Modifiers</summary>
