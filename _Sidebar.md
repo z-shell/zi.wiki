@@ -1,9 +1,9 @@
   - [Introduction](Introduction)
-  - [About](About)
-  - [Usage](Usage)
-  - [The Syntax](For-Syntax)
-  - [How to Use](How-to-Use)
-  - [Commands](ZI-Commands)
+    - [About](About)
+    - [Usage](Usage)
+    - [The Syntax](For-Syntax)
+    - [How to Use](How-to-Use)
+    - [Commands](ZI-Commands)
 
     <details>
     <summary>Ice Modifiers</summary>
