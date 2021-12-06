@@ -1,4 +1,5 @@
 - [Home](Home)
+    - [How to Use](How-to-Use)
 - [Introduction](Introduction)
   - [Usage](Usage)
   - [For-Syntax](For-Syntax)
