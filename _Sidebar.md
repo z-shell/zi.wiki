@@ -1,31 +1,47 @@
 - [Home](Home)
-    - [How to Use](How-to-Use)
-- [Introduction](Introduction)
   - [Usage](Usage)
-  - [For-Syntax](For-Syntax)
-  - [ZI-Packages](ZI-Packages)
-- [Ice Modifiers](Ice-Modifiers)
-  - [Alternate Ice Syntax](Alternate-Ice-Syntax)
-  - [Nickname a Plugin or Snippet](id-as)
-  - [Loading Plugins From Private Repositories](Private-Repositories)
-  - [Remapping Bindkeys](Bindkeys)
-  - [Multiple Prompts](Multiple-prompts)
-  - [Example wait Conditions](Example-wait-conditions)
-  - [Installing With Make](Installing-with-make)
-  - [Sourcing Multiple Files](Sourcing-multiple-files)
-  - [Extract Ice](extract-Ice)
-  - [Tracking precmd-based Plugins (wrap-track)](wrap-track)
-  - [Tracking precmd-based Plugins (atload-and-other-at-ices)](atload-and-other-at-ices)
-- [ZI Extensions](ZI-Extensions)
-  - [Annexes](Annexes)
-    - [z-a-bin-gem-node](z-a-bin-gem-node)
-    - [z-a-patch-dl](z-a-patch-dl)
-    - [z-a-man](z-a-man.md)
-    - [z-a-test](z-a-test)
-    - [z-a-submods](z-a-submods)
-  - [Declare Zsh](declare-zsh)
-  - [Crasis](crasis)
-- [Examples](Examples)
+  - [How to Use](How-to-Use)
+
+<details>
+<summary> Introduction </summary>
+
+- [Introduction](Introduction)
+- [For-Syntax](For-Syntax)
+- [ZI-Packages](ZI-Packages)
+
+</details>
+<details>
+<summary> Ice Modifiers </summary>
+
+- [Alternate Ice Syntax](Alternate-Ice-Syntax)
+- [Nickname a Plugin or Snippet](id-as)
+- [Loading Plugins From Private Repositories](Private-Repositories)
+- [Remapping Bindkeys](Bindkeys)
+- [Multiple Prompts](Multiple-prompts)
+- [Example wait Conditions](Example-wait-conditions)
+- [Installing With Make](Installing-with-make)
+- [Sourcing Multiple Files](Sourcing-multiple-files)
+- [Extract Ice](extract-Ice)
+- [Tracking precmd-based Plugins (wrap-track)](wrap-track)
+- [Tracking precmd-based Plugins (atload-and-other-at-ices)](atload-and-other-at-ices)
+
+</details>
+<details>
+<summary> ZI Extensions </summary>
+
+- [Annexes](Annexes)
+  - [z-a-bin-gem-node](z-a-bin-gem-node)
+  - [z-a-patch-dl](z-a-patch-dl)
+  - [z-a-man](z-a-man.md)
+  - [z-a-test](z-a-test)
+  - [z-a-submods](z-a-submods)
+- [Declare Zsh](declare-zsh)
+- [Crasis](crisis)
+
+</details>
+<details>
+<summary> Examples </summary>
+
   - [Minimal Setup](Example-Minimal-Setup)
   - [Oh My Zsh Setup](Example-Oh-My-Zsh-setup)
   - [`LS_COLORS` Explanation](LS_COLORS-explanation)
@@ -33,6 +49,9 @@
   - [Compiling Programs](Compiling-programs)
   - [Profiling Plugins](Profiling-plugins)
   - [Gallery](GALLERY)
+
+</details>
+
 - [Various Documents](Various-Documents)
   - [Zsh Plugin Standard](Zsh-Plugin-Standard)
   - [Zsh Native Scripting Handbook](Zsh-Native-Scripting-Handbook)
