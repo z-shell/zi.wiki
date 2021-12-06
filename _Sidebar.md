@@ -3,22 +3,21 @@
   - [Usage](Usage)
   - [How to Use](How-to-Use)
 - [Introduction](Introduction)
-  - [For-Syntax](For-Syntax)
-  - [ZI-Packages](ZI-Packages)
+  - [For Syntax](For-Syntax)
+  - [ZI Packages](ZI-Packages)
+  <details>
+    <summary> ZI Extensions </summary>
 
-<details>
-  <summary> ZI Extensions </summary>
+    - [Annexes](Annexes)
+      - [z-a-bin-gem-node](z-a-bin-gem-node)
+      - [z-a-patch-dl](z-a-patch-dl)
+      - [z-a-man](z-a-man.md)
+      - [z-a-test](z-a-test)
+      - [z-a-submods](z-a-submods)
+    - [Declare Zsh](declare-zsh)
+    - [Crasis](crisis)
+  </details>
 
-- [Annexes](Annexes)
-  - [z-a-bin-gem-node](z-a-bin-gem-node)
-  - [z-a-patch-dl](z-a-patch-dl)
-  - [z-a-man](z-a-man.md)
-  - [z-a-test](z-a-test)
-  - [z-a-submods](z-a-submods)
-- [Declare Zsh](declare-zsh)
-- [Crasis](crisis)
-
-</details>
 <details>
 <summary> Ice Modifiers </summary>
 
@@ -47,12 +46,20 @@
   - [Gallery](GALLERY)
 
 </details>
+<details>
+  <summary> Various Documents </summary>
 
-- [Various Documents](Various-Documents)
-  - [Zsh Plugin Standard](Zsh-Plugin-Standard)
-  - [Zsh Native Scripting Handbook](Zsh-Native-Scripting-Handbook)
+- [Zsh Plugin Standard](Zsh-Plugin-Standard)
+- [Zsh Native Scripting Handbook](Zsh-Native-Scripting-Handbook)
+
+</details>
+<details>
+  <summary> Code Documentation </summary>
+
 - [Code Documentation](Code-Documentation)
   - [zi.zsh](zi.zsh)
   - [lib/zsh/side.zsh](side.zsh)
   - [lib/zsh/install.zsh](install.zsh)
   - [lib/zsh/autoload.zsh](autoload.zsh)
+
+</details>
