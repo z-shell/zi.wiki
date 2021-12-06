@@ -1,10 +1,10 @@
-- [Introduction](Introduction)
-  - [About](About)
-  - [Usage](Usage)
-  - [The Syntax](For-Syntax)
+  - [Introduction](Introduction)
+    - [About](About)
+    - [Usage](Usage)
+    - [The Syntax](For-Syntax)
 
-- [How to Use](How-to-Use)
-- [Commands](ZI-Commands)
+  - [How to Use](How-to-Use)
+  - [Commands](ZI-Commands)
 
     <details>
     <summary>Ice Modifiers</summary>
@@ -35,8 +35,6 @@
 
     </details>
 
----
-
   <details>
   <summary>Packages</summary>
 
@@ -56,8 +54,6 @@
   - [ZI Module (zpmod)](ZI-Module)
    
   </details>
-
----
 
   <details>
   <summary> Various Documents </summary>
