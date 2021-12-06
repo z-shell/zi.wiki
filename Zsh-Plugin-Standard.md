@@ -1,7 +1,5 @@
 <center>**Version: 1.1,  11/22/2021**</center>
 
-# Zsh Plugin Standard
-
 This document defines the Zsh Plugin Standard. ZI fully supports
 this standard.
 
@@ -135,7 +133,7 @@ special effects of loading a plugin via the dedicated, plugin-provided function
 and leave the rest to the plugin manager. The value of such approach is that
 maintaining of such function (if it is to withdraw **all** plugin side-effects)
 can be a daunting task requiring constant monitoring of it during the plugin
-develoment process.
+development process.
 
 ##### Adoption Status
 
