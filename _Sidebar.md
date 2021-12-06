@@ -1,38 +1,38 @@
-  - [Introduction](Introduction)
-    - [About](About)
-    - [Usage](Usage)
-    - [The Syntax](For-Syntax)
-    - [How to Use](How-to-Use)
-    - [Commands](ZI-Commands)
+* [Home](Home)
+  * [Introduction](Introduction)
+    * [Usage](Usage)
+    * [The Syntax](For-Syntax)
+    * [How to Use](How-to-Use)
+    * [Commands](ZI-Commands)
 
-    <details>
-    <summary>Ice Modifiers</summary>
+      <details>
+      <summary>  Ice Modifiers</summary>
 
-    - [Alternate Ice Syntax](Alternate-Ice-Syntax)
-    - [Nickname a Plugin or Snippet](id-as)
-    - [Loading Plugins From Private Repositories](Private-Repositories)
-    - [Remapping Bindkeys](Bindkeys)
-    - [Multiple Prompts](Multiple-prompts)
-    - [Example wait Conditions](Example-wait-conditions)
-    - [Installing With Make](Installing-with-make)
-    - [Sourcing Multiple Files](Sourcing-multiple-files)
-    - [Extract Ice](extract-Ice)
-    - [Tracking precmd-based Plugins (wrap-track)](wrap-track)
-    - [Tracking precmd-based Plugins (atload-and-other-at-ices)](atload-and-other-at-ices)
+      - [Alternate Ice Syntax](Alternate-Ice-Syntax)
+      - [Nickname a Plugin or Snippet](id-as)
+      - [Loading Plugins From Private Repositories](Private-Repositories)
+      - [Remapping Bindkeys](Bindkeys)
+      - [Multiple Prompts](Multiple-prompts)
+      - [Example wait Conditions](Example-wait-conditions)
+      - [Installing With Make](Installing-with-make)
+      - [Sourcing Multiple Files](Sourcing-multiple-files)
+      - [Extract Ice](extract-Ice)
+      - [Tracking precmd-based Plugins (wrap-track)](wrap-track)
+      - [Tracking precmd-based Plugins (atload-and-other-at-ices)](atload-and-other-at-ices)
+ 
+      </details>
+  <details>
+  <summary> Examples </summary>
 
-    </details>
-    <details>
-    <summary> Examples </summary>
+  - [Minimal Setup](Example-Minimal-Setup)
+  - [Oh My Zsh Setup](Example-Oh-My-Zsh-setup)  
+  - [`LS_COLORS` Explanation](LS_COLORS-explanation)
+  - [`direnv` Explanation](Direnv-explanation)
+  - [Compiling Programs](Compiling-programs)
+  - [Profiling Plugins](Profiling-plugins)
+  - [Gallery](GALLERY)
 
-    - [Minimal Setup](Example-Minimal-Setup)
-    - [Oh My Zsh Setup](Example-Oh-My-Zsh-setup)
-    - [`LS_COLORS` Explanation](LS_COLORS-explanation)
-    - [`direnv` Explanation](Direnv-explanation)
-    - [Compiling Programs](Compiling-programs)
-    - [Profiling Plugins](Profiling-plugins)
-    - [Gallery](GALLERY)
-
-    </details>
+  </details>
 
   <details>
   <summary>Packages</summary>
