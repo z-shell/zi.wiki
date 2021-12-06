@@ -21,8 +21,8 @@
     - [z-a-man](z-a-man.md)
     - [z-a-test](z-a-test)
     - [z-a-submods](z-a-submods)
-    - [Declare Zsh](declare-zsh)
-    - [Crasis](crisis)
+  - [Declare Zsh](declare-zsh)
+  - [Crasis](crisis)
   </details>
 
 <details>
