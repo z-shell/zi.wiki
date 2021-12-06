@@ -1,5 +1,5 @@
 - [Home](Home)
-  - Usage(Usage)
+  - [Usage](Usage)
 - [Introduction](Introduction)
   - [For-Syntax](For-Syntax)
   - [ZI-Packages](ZI-Packages)
