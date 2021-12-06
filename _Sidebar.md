@@ -2,24 +2,25 @@
   - [About](About)
   - [Usage](Usage)
   - [How to Use](How-to-Use)
-  - [ZI Commands](ZI-Commands)
+  - [Commands](ZI-Commands)
 - [Introduction](Introduction)
   - [For Syntax](For-Syntax)
 
-    <details>
-    <summary>ZI Packages </summary>
+<details>
+<summary>Packages </summary>
 
-    - [ZI Packages](ZI-Packages)
-    </details>
-    <details>
-    <summary>ZI Extensions </summary>
+  - [ZI Packages](ZI-Packages)
 
-    - [Annexes](Annexes)
-      - [z-a-bin-gem-node](z-a-bin-gem-node)
-      - [z-a-patch-dl](z-a-patch-dl)
-      - [z-a-man](z-a-man.md)
-      - [z-a-test](z-a-test)
-      - [z-a-submods](z-a-submods)
+</details>
+<details>
+<summary>Extensions </summary>
+
+  - [Annexes](Annexes)
+    - [z-a-bin-gem-node](z-a-bin-gem-node)
+    - [z-a-patch-dl](z-a-patch-dl)
+    - [z-a-man](z-a-man.md)
+    - [z-a-test](z-a-test)
+    - [z-a-submods](z-a-submods)
     - [Declare Zsh](declare-zsh)
     - [Crasis](crisis)
   </details>
