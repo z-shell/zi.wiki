@@ -1,19 +1,49 @@
-- [Home](Home)
+- [Introduction](Introduction)
   - [About](About)
   - [Usage](Usage)
-  - [How to Use](How-to-Use)
-  - [Commands](ZI-Commands)
-- [Introduction](Introduction)
-  - [For Syntax](For-Syntax)
+  - [The Syntax](For-Syntax)
 
-<details>
-<summary>Packages </summary>
+- [How to Use](How-to-Use)
+- [Commands](ZI-Commands)
 
-  - [ZI Packages](ZI-Packages)
+    <details>
+    <summary>Ice Modifiers</summary>
 
-</details>
-<details>
-<summary>Extensions </summary>
+    - [Alternate Ice Syntax](Alternate-Ice-Syntax)
+    - [Nickname a Plugin or Snippet](id-as)
+    - [Loading Plugins From Private Repositories](Private-Repositories)
+    - [Remapping Bindkeys](Bindkeys)
+    - [Multiple Prompts](Multiple-prompts)
+    - [Example wait Conditions](Example-wait-conditions)
+    - [Installing With Make](Installing-with-make)
+    - [Sourcing Multiple Files](Sourcing-multiple-files)
+    - [Extract Ice](extract-Ice)
+    - [Tracking precmd-based Plugins (wrap-track)](wrap-track)
+    - [Tracking precmd-based Plugins (atload-and-other-at-ices)](atload-and-other-at-ices)
+
+    </details>
+    <details>
+    <summary> Examples </summary>
+
+    - [Minimal Setup](Example-Minimal-Setup)
+    - [Oh My Zsh Setup](Example-Oh-My-Zsh-setup)
+    - [`LS_COLORS` Explanation](LS_COLORS-explanation)
+    - [`direnv` Explanation](Direnv-explanation)
+    - [Compiling Programs](Compiling-programs)
+    - [Profiling Plugins](Profiling-plugins)
+    - [Gallery](GALLERY)
+
+    </details>
+
+---
+
+  <details>
+  <summary>Packages</summary>
+
+  - [Packages](ZI-Packages)
+  </details>
+  <details>
+  <summary>Extensions</summary>
 
   - [Annexes](Annexes)
     - [z-a-bin-gem-node](z-a-bin-gem-node)
@@ -23,50 +53,22 @@
     - [z-a-submods](z-a-submods)
   - [Declare Zsh](declare-zsh)
   - [Crasis](crisis)
+  - [ZI Module (zpmod)](ZI-Module)
+   
   </details>
 
-<details>
-<summary> Ice Modifiers </summary>
+---
 
-- [Alternate Ice Syntax](Alternate-Ice-Syntax)
-- [Nickname a Plugin or Snippet](id-as)
-- [Loading Plugins From Private Repositories](Private-Repositories)
-- [Remapping Bindkeys](Bindkeys)
-- [Multiple Prompts](Multiple-prompts)
-- [Example wait Conditions](Example-wait-conditions)
-- [Installing With Make](Installing-with-make)
-- [Sourcing Multiple Files](Sourcing-multiple-files)
-- [Extract Ice](extract-Ice)
-- [Tracking precmd-based Plugins (wrap-track)](wrap-track)
-- [Tracking precmd-based Plugins (atload-and-other-at-ices)](atload-and-other-at-ices)
-
-</details>
-<details>
-<summary> Examples </summary>
-
-  - [Minimal Setup](Example-Minimal-Setup)
-  - [Oh My Zsh Setup](Example-Oh-My-Zsh-setup)
-  - [`LS_COLORS` Explanation](LS_COLORS-explanation)
-  - [`direnv` Explanation](Direnv-explanation)
-  - [Compiling Programs](Compiling-programs)
-  - [Profiling Plugins](Profiling-plugins)
-  - [Gallery](GALLERY)
-
-</details>
-<details>
+  <details>
   <summary> Various Documents </summary>
 
-- [Zsh Plugin Standard](Zsh-Plugin-Standard)
-- [Zsh Native Scripting Handbook](Zsh-Native-Scripting-Handbook)
+  - [Zsh Plugin Standard](Zsh-Plugin-Standard)
+  - [Zsh Native Scripting Handbook](Zsh-Native-Scripting-Handbook)
 
-</details>
-<details>
-  <summary> Code Documentation </summary>
+  - [Code Documentation](Code-Documentation)
+    - [zi.zsh](zi.zsh)
+    - [lib/zsh/side.zsh](side.zsh)
+    - [lib/zsh/install.zsh](install.zsh)
+    - [lib/zsh/autoload.zsh](autoload.zsh)
 
-- [Code Documentation](Code-Documentation)
-  - [zi.zsh](zi.zsh)
-  - [lib/zsh/side.zsh](side.zsh)
-  - [lib/zsh/install.zsh](install.zsh)
-  - [lib/zsh/autoload.zsh](autoload.zsh)
-
-</details>
+  </details>
