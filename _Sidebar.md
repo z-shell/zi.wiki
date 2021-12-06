@@ -1,8 +1,8 @@
   - [Introduction](Introduction)
-    - [About](About)
-    - [Usage](Usage)
-    - [The Syntax](For-Syntax)
-    - [How to Use](How-to-Use)
+  - [About](About)
+  - [Usage](Usage)
+  - [The Syntax](For-Syntax)
+  - [How to Use](How-to-Use)
   - [Commands](ZI-Commands)
 
     <details>
