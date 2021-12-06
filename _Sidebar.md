@@ -1,13 +1,22 @@
 - [Home](Home)
+  - [About](About)
   - [Usage](Usage)
   - [How to Use](How-to-Use)
-
-<details>
-<summary> Introduction </summary>
-
 - [Introduction](Introduction)
 - [For-Syntax](For-Syntax)
 - [ZI-Packages](ZI-Packages)
+
+<details>
+<summary> ZI Extensions </summary>
+
+- [Annexes](Annexes)
+  - [z-a-bin-gem-node](z-a-bin-gem-node)
+  - [z-a-patch-dl](z-a-patch-dl)
+  - [z-a-man](z-a-man.md)
+  - [z-a-test](z-a-test)
+  - [z-a-submods](z-a-submods)
+- [Declare Zsh](declare-zsh)
+- [Crasis](crisis)
 
 </details>
 <details>
@@ -24,19 +33,6 @@
 - [Extract Ice](extract-Ice)
 - [Tracking precmd-based Plugins (wrap-track)](wrap-track)
 - [Tracking precmd-based Plugins (atload-and-other-at-ices)](atload-and-other-at-ices)
-
-</details>
-<details>
-<summary> ZI Extensions </summary>
-
-- [Annexes](Annexes)
-  - [z-a-bin-gem-node](z-a-bin-gem-node)
-  - [z-a-patch-dl](z-a-patch-dl)
-  - [z-a-man](z-a-man.md)
-  - [z-a-test](z-a-test)
-  - [z-a-submods](z-a-submods)
-- [Declare Zsh](declare-zsh)
-- [Crasis](crisis)
 
 </details>
 <details>
