@@ -3,7 +3,7 @@
   - [Usage](Usage)
   - [How to Use](How-to-Use)
 - [Introduction](Introduction)
-- [For-Syntax](For-Syntax)
+  - [For-Syntax](For-Syntax)
 - [ZI-Packages](ZI-Packages)
 
 <details>
