@@ -6,7 +6,7 @@
 * [Commands](ZI-Commands)
 * [Hints & Tips](Hints-&-Tips)
 
-  <details>
+  <details open="open">
   <summary>  Ice Modifiers</summary>
 
   - [Alternate Ice Syntax](Alternate-Ice-Syntax)
@@ -22,7 +22,7 @@
   - [Tracking precmd-based Plugins (atload-and-other-at-ices)](atload-and-other-at-ices)
  
   </details>
-  <details>
+  <details open="open">
   <summary> Examples </summary>
 
   - [Minimal Setup](Example-Minimal-Setup)
@@ -40,7 +40,7 @@
 
   - [Packages](ZI-Packages)
   </details>
-  <details>
+  <details open="open">
   <summary>Extensions</summary>
 
   - [Annexes](Annexes)
@@ -56,7 +56,7 @@
    
   </details>
 
-  <details>
+  <details open="open">
   <summary> Various Documents </summary>
 
   - [Zsh Plugin Standard](Zsh-Plugin-Standard)
