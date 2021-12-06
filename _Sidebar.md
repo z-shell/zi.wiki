@@ -1,26 +1,27 @@
 * [Home](Home)
 * [Introduction](Introduction)
-  * [Usage](Usage)
-  * [The Syntax](For-Syntax)
-  * [How to Use](How-to-Use)
-  * [Commands](ZI-Commands)
+* [Usage](Usage)
+* [The Syntax](For-Syntax)
+* [How to Use](How-to-Use)
+* [Commands](ZI-Commands)
+* [Hints & Tips](Hints-&-Tips)
 
-      <details>
-      <summary>  Ice Modifiers</summary>
+  <details>
+  <summary>  Ice Modifiers</summary>
 
-      - [Alternate Ice Syntax](Alternate-Ice-Syntax)
-      - [Nickname a Plugin or Snippet](id-as)
-      - [Loading Plugins From Private Repositories](Private-Repositories)
-      - [Remapping Bindkeys](Bindkeys)
-      - [Multiple Prompts](Multiple-prompts)
-      - [Example wait Conditions](Example-wait-conditions)
-      - [Installing With Make](Installing-with-make)
-      - [Sourcing Multiple Files](Sourcing-multiple-files)
-      - [Extract Ice](extract-Ice)
-      - [Tracking precmd-based Plugins (wrap-track)](wrap-track)
-      - [Tracking precmd-based Plugins (atload-and-other-at-ices)](atload-and-other-at-ices)
+  - [Alternate Ice Syntax](Alternate-Ice-Syntax)
+  - [Nickname a Plugin or Snippet](id-as)
+  - [Loading Plugins From Private Repositories](Private-Repositories)
+  - [Remapping Bindkeys](Bindkeys)
+  - [Multiple Prompts](Multiple-prompts)
+  - [Example wait Conditions](Example-wait-conditions)
+  - [Installing With Make](Installing-with-make)
+  - [Sourcing Multiple Files](Sourcing-multiple-files)
+  - [Extract Ice](extract-Ice)
+  - [Tracking precmd-based Plugins (wrap-track)](wrap-track)
+  - [Tracking precmd-based Plugins (atload-and-other-at-ices)](atload-and-other-at-ices)
  
-      </details>
+  </details>
   <details>
   <summary> Examples </summary>
 
