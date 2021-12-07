@@ -139,13 +139,13 @@ the new commits pulled-in in the last update.
 
 ## Calling `compinit` Without Turbo Mode
 
-- With no Turbo mode in use, compinit can be called normally, i.e.: as `autoload compinit; compinit`. This should be done after loading of all plugins and before possibly calling
+  With no Turbo mode in use, compinit can be called normally, i.e.: as `autoload compinit; compinit`. This should be done after loading of all plugins and before possibly calling
 `zi cdreplay`.
 
-- The `cdreplay` subcommand is provided to re-play all caught `compdef` calls. The
+  The `cdreplay` subcommand is provided to re-play all caught `compdef` calls. The
 `compdef` calls are used to define a completion for a command. For example, `compdef _git git` defines that the `git` command should be completed by a `_git` function.
 
-- The `compdef` function is provided by `compinit` call. As it should be called later,
+  The `compdef` function is provided by `compinit` call. As it should be called later,
 after loading all of the plugins, ZI provides its own `compdef` function that
 catches (i.e.: records in an array) the arguments of the call, so that the loaded
 plugins can freely call `compdef`. Then, the `cdreplay` (_compdef-replay_) can be used,
