@@ -48,26 +48,27 @@
   <details open="open">
   <summary> Examples </summary>
 
+  - [Gallery](GALLERY)
   - [Minimal Setup](Example-Minimal-Setup)
-  - [Oh My Zsh Setup](Example-Oh-My-Zsh-setup)  
+  - [Oh My Zsh](Example-Oh-My-Zsh-setup)  
   - [`LS_COLORS` Explanation](LS_COLORS-explanation)
   - [`direnv` Explanation](Direnv-explanation)
   - [Compiling Programs](Compiling-programs)
   - [Profiling Plugins](Profiling-plugins)
-  - [Gallery](GALLERY)
+
 
   </details>
 
-  <details open="open">
-  <summary> Various Documents </summary>
+<details open="open">
+<summary> Various Documents </summary>
 
-  - [Zsh Plugin Standard](Zsh-Plugin-Standard)
-  - [Zsh Native Scripting Handbook](Zsh-Native-Scripting-Handbook)
+- [Zsh Plugin Standard](Zsh-Plugin-Standard)
+- [Zsh Native Scripting Handbook](Zsh-Native-Scripting-Handbook)
 
-  - [Code Documentation](Code-Documentation)
-    - [zi.zsh](zi.zsh)
-    - [lib/zsh/side.zsh](side.zsh)
-    - [lib/zsh/install.zsh](install.zsh)
-    - [lib/zsh/autoload.zsh](autoload.zsh)
+- [Code Documentation](Code-Documentation)
+  - [zi.zsh](zi.zsh)
+  - [lib/zsh/side.zsh](side.zsh)
+  - [lib/zsh/install.zsh](install.zsh)
+  - [lib/zsh/autoload.zsh](autoload.zsh)
 
-  </details>
+</details>
