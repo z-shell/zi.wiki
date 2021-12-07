@@ -11,6 +11,24 @@
 
 </details>
 
+
+  <details open="open">
+  <summary>Extensions</summary>
+
+  - [Packages](ZI-Packages)
+  - [Annexes](Annexes)
+    - [z-a-bin-gem-node](z-a-bin-gem-node)
+    - [z-a-patch-dl](z-a-patch-dl)
+    - [z-a-man](z-a-man.md)
+    - [z-a-test](z-a-test)
+    - [z-a-submods](z-a-submods)
+    - [z-a-unscope](https://raw.githubusercontent.com/z-shell/z-a-unscope/main/docs/README.md)
+  - [Declare Zsh](declare-zsh)
+  - [Crasis](crisis)
+  - [ZI Module (zpmod)](ZI-Module)
+   
+  </details>
+
   <details open="open">
   <summary>  Ice Modifiers</summary>
 
@@ -38,27 +56,6 @@
   - [Profiling Plugins](Profiling-plugins)
   - [Gallery](GALLERY)
 
-  </details>
-
-  <details>
-  <summary>Packages</summary>
-
-  - [Packages](ZI-Packages)
-  </details>
-  <details open="open">
-  <summary>Extensions</summary>
-
-  - [Annexes](Annexes)
-    - [z-a-bin-gem-node](z-a-bin-gem-node)
-    - [z-a-patch-dl](z-a-patch-dl)
-    - [z-a-man](z-a-man.md)
-    - [z-a-test](z-a-test)
-    - [z-a-submods](z-a-submods)
-    - [z-a-unscope](https://raw.githubusercontent.com/z-shell/z-a-unscope/main/docs/README.md)
-  - [Declare Zsh](declare-zsh)
-  - [Crasis](crisis)
-  - [ZI Module (zpmod)](ZI-Module)
-   
   </details>
 
   <details open="open">
