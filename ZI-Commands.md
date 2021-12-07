@@ -3,16 +3,6 @@
 Following commands are passed to `zi ...` to obtain described effects.
 
 <details>
-<summary>Help</summary>
-
-
-|  Command   | Description                                                                 |
-|:----------:|-----------------------------------------------------------------------------|
-| `-h, help` | <div align="justify" style="text-align: justify;"> Usage information.</div> |
-|   `man`    | <div align="justify" style="text-align: justify;"> Manual.</div>            |
-
-</details>
-<details>
 <summary>Loading and Unloading</summary>
 
 
@@ -231,17 +221,26 @@ The `cdreplay` is important if you use plugins like
 `OMZP::kubectl` or `asdf-vm/asdf`, because these plugins call `compdef`.
 
 </details>
-<details>
-<summary>Disabling System-Wide `compinit` Call (Ubuntu)</summary>
 
-On Ubuntu users might get surprised that e.g. their completions work while they didn't
-call `compinit` in their `.zshrc`. That's because the function is being called in
-`/etc/zshrc`. To disable this call – what is needed to avoid the slowdown and if the user
-loads any completion-equipped plugins, i.e. almost on 100% – add the following lines to
-`~/.zshenv`:
+<details open="open">
+<summary>Help</summary>
+
+
+|  Command   | Description                                                                 |
+|:----------:|-----------------------------------------------------------------------------|
+| `-h, help` | <div align="justify" style="text-align: justify;"> Usage information.</div> |
+|   `man`    | <div align="justify" style="text-align: justify;"> Manual.</div>            |
+
+</details>
+
+> **[!]** Disabling System-Wide `compinit` Call (Ubuntu)
+>
+> On Ubuntu users might get surprised that e.g. their completions work while they didn't
+> call `compinit` in their `.zshrc`. That's because the function is being called in
+> `/etc/zshrc`. To disable this call – what is needed to avoid the slowdown and if the user
+> loads any completion-equipped plugins, i.e. almost on 100% – add the following lines to `~/.zshenv`:
 
 ```zsh
 # Skip the not really helping Ubuntu global compinit
 skip_global_compinit=1
 ```
-</details>
