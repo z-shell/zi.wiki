@@ -5,6 +5,8 @@ Following commands are passed to `zi ...` to obtain described effects.
 <details>
 <summary>Loading and Unloading</summary>
 
+## Loading and Unloading
+
 
 |         Command          | Description                                                                                                                                                                                                                                                                                                                                                                   |
 |:------------------------:|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -16,6 +18,8 @@ Following commands are passed to `zi ...` to obtain described effects.
 </details>
 <details>
 <summary>Completions Management</summary>
+
+## Completions Management
 
 
 |                            Command                            | Description                                                                                                                                                                                                    |
@@ -36,6 +40,8 @@ Following commands are passed to `zi ...` to obtain described effects.
 <details>
 <summary>Tracking of the Active Session</summary>
 
+## Tracking of the Active Session
+
 |     Command      | Description                                                                                                |
 |:----------------:|------------------------------------------------------------------------------------------------------------|
 | `dtrace, dstart` | <div align="justify" style="text-align: justify;"> Start investigating what's going on in session.</div>   |
@@ -48,6 +54,7 @@ Following commands are passed to `zi ...` to obtain described effects.
 <details>
 <summary>Reports and Statistics</summary>
 
+## Reports and Statistics
 
 |              Command               | Description                                                                                                                                                                                           |
 |:----------------------------------:|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -65,6 +72,7 @@ Following commands are passed to `zi ...` to obtain described effects.
 <details>
 <summary>Compiling</summary>
 
+## Compiling
 
 |            Command            | Description                                                                                                                  |
 |:-----------------------------:|------------------------------------------------------------------------------------------------------------------------------|
@@ -76,6 +84,7 @@ Following commands are passed to `zi ...` to obtain described effects.
 <details>
 <summary>Other</summary>
 
+## Other
 
 |                             Command                              | Description                                                                                                                                                                                                                                                                                                                                                                                   |
 |:----------------------------------------------------------------:|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -100,6 +109,8 @@ Following commands are passed to `zi ...` to obtain described effects.
 </details>
 <details>
 <summary>Updating ZI and Plugins</summary>
+
+## Updating ZI and Plugins
 
 To update ZI issue `zi self-update` in the command line.
 
@@ -126,13 +137,15 @@ the new commits pulled-in in the last update.
 <details>
 <summary>Calling `compinit` Without Turbo Mode</summary>
 
-With no Turbo mode in use, compinit can be called normally, i.e.: as `autoload compinit; compinit`. This should be done after loading of all plugins and before possibly calling
+## Calling `compinit` Without Turbo Mode
+
+- With no Turbo mode in use, compinit can be called normally, i.e.: as `autoload compinit; compinit`. This should be done after loading of all plugins and before possibly calling
 `zi cdreplay`.
 
-The `cdreplay` subcommand is provided to re-play all caught `compdef` calls. The
+- The `cdreplay` subcommand is provided to re-play all caught `compdef` calls. The
 `compdef` calls are used to define a completion for a command. For example, `compdef _git git` defines that the `git` command should be completed by a `_git` function.
 
-The `compdef` function is provided by `compinit` call. As it should be called later,
+- The `compdef` function is provided by `compinit` call. As it should be called later,
 after loading all of the plugins, ZI provides its own `compdef` function that
 catches (i.e.: records in an array) the arguments of the call, so that the loaded
 plugins can freely call `compdef`. Then, the `cdreplay` (_compdef-replay_) can be used,
@@ -156,7 +169,7 @@ zi load "other/plugin"
 autoload -Uz compinit
 compinit
 
-zi cdreplay -q   # -q is for quiet; actually, run all the `compdef's saved before
+zi cdreplay -q      # -q is for quiet; actually, run all the `compdef's saved before
                     #`compinit` call (`compinit' declares the `compdef' function, so
                     # it cannot be used until `compinit' is run; ZI solves this
                     # via intercepting the `compdef'-calls and storing them for later
@@ -172,10 +185,12 @@ Performance gains are huge, for example, shell startup time with double `compini
 <details>
 <summary>Calling `compinit` With Turbo Mode</summary>
 
+## Calling `compinit` With Turbo Mode
+
 If you load completions using `wait''` Turbo mode then you can add
-`atinit'zicompinit'` to syntax-highlighting plugin (which should be the last
-one loaded, as their (2 projects, [z-sy-h](https://github.com/zsh-users/zsh-syntax-highlighting) &
-[f-sy-h](https://github.com/z-shell/fast-syntax-highlighting))
+`atinit'zicompinit'` to the syntax-highlighting plugin (which should be the last
+one loaded, as their (2 projects, [Z-Sy-H](https://github.com/zsh-users/zsh-syntax-highlighting) &
+[F-Sy-H](https://github.com/z-shell/F-Sy-H))
 documentation state), or `atload'zicompinit'` to last
 completion-related plugin. `zicompinit` is a function that just runs `autoload compinit; compinit`, created for convenience. There's also `zicdreplay` which
 will replay any caught compdefs so you can also do: `atinit'zicompinit; zicdreplay'`, etc. Basically, the whole topic is the same as normal `compinit` call,
@@ -196,7 +211,7 @@ zi wait lucid atload"zicompinit; zicdreplay" blockf for \
     zsh-users/zsh-completions
 ```
 
-## Ignoring Compdefs
+### Ignoring Compdefs
 
 If you want to ignore compdefs provided by some plugins or snippets, place their load commands
 before commands loading other plugins or snippets, and issue `zi cdclear` (or
