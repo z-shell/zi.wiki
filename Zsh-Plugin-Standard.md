@@ -202,7 +202,7 @@ main directory of the plugin.
 
 The plugin manager should add such a directory to `$fpath`. The lack of
 support of the current plugin managers can be easily resolved via the
-[indicator](#indicator):
+[indicator](#7-plugin-manager-activity-indicator):
 
 ```shell
 if [[ ${zsh_loaded_plugins[-1]} != */kalc && -z ${fpath[(r)${0:h}/functions]} ]] {
@@ -210,7 +210,7 @@ if [[ ${zsh_loaded_plugins[-1]} != */kalc && -z ${fpath[(r)${0:h}/functions]} ]]
 }
 ```
 
-or, via use of the `PMSPEC` [parameter](#pmspec):
+or, via use of the `PMSPEC` [parameter](#9-global-parameter-holding-the-plugin-managers-capabilities):
 
 ```shell
 if [[ $PMSPEC != *f* ]] {
