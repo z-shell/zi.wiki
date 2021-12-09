@@ -541,7 +541,7 @@ scalars, not only arrays.
 An extension to the convention is being proposed: to name associative
 arrays (i.e.: hashes) capitalized, i.e.: with only first letter
 uppercase and the remaining letters lowercase. See [the next
-section](#std-hash) for an example of such hash. In the case of the name
+section](#standard-plugins-hash) for an example of such hash. In the case of the name
 consisting of multiple words each of them should be capitalized, e.g.:
 `typeset -A MyHash`.
 
@@ -806,7 +806,7 @@ number of global parameters in one of the projects by 21 by using an
 automatic conversion with Vim substitution patterns with backreferences
 without any problems.
 
-Following the [Standard Plugins Hash](#std-hash) section, the plugin
+Following the [Standard Plugins Hash](#standard-plugins-hash) section, the plugin
 could even use a common hash name – `Plugins` – to lower the pollution
 even more.
 
