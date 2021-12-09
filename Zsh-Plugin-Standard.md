@@ -125,8 +125,8 @@ plugin.
 
 To get the plugin’s location, plugins should do:
 
-```shell
- 0="${${(M)0:#/\*}:-$PWD/$0}"
+```zsh
+0="${${(M)0:#/*}:-$PWD/$0}"
 ```
 
 The one-line code above will:
