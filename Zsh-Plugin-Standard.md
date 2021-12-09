@@ -27,12 +27,15 @@
   - [Zsh Plugin-Programming Best Practices](#zsh-plugin-programming-best-practices)
     - [Use Of `add-zsh-hook` To Install Hooks](#use-of-add-zsh-hook-to-install-hooks)
     - [Use Of `add-zle-hook-widget` To Install Zle Hooks](#use-of-add-zle-hook-widget-to-install-zle-hooks)
+    - [Standard Parameter Naming](#standard-parameter-naming)
+    - [Standard `Plugins` Hash](#standard-plugins-hash)
     - [Standard Recommended Options](#standard-recommended-options)
     - [Standard Recommended Variables](#standard-recommended-variables)
     - [Standard Function Name-Space Prefixes](#standard-function-name-space-prefixes)
     - [The Problems Solved By The Proposition](#the-problems-solved-by-the-proposition)
     - [The Proposed Function-Name Prefixes](#the-proposed-function-name-prefixes)
     - [Example Code Utilizing The Prefixes](#example-code-utilizing-the-prefixes)
+    - [Preventing Function Pollution](#preventing-function-pollution)
     - [Preventing Parameter Pollution](#preventing-parameter-pollution)
     - [Revision History (History Of Updates To The Document)](#revision-history-history-of-updates-to-the-document)
 
@@ -62,12 +65,15 @@
   - [Zsh Plugin-Programming Best Practices](#zsh-plugin-programming-best-practices)
     - [Use Of `add-zsh-hook` To Install Hooks](#use-of-add-zsh-hook-to-install-hooks)
     - [Use Of `add-zle-hook-widget` To Install Zle Hooks](#use-of-add-zle-hook-widget-to-install-zle-hooks)
+    - [Standard Parameter Naming](#standard-parameter-naming)
+    - [Standard `Plugins` Hash](#standard-plugins-hash)
     - [Standard Recommended Options](#standard-recommended-options)
     - [Standard Recommended Variables](#standard-recommended-variables)
     - [Standard Function Name-Space Prefixes](#standard-function-name-space-prefixes)
     - [The Problems Solved By The Proposition](#the-problems-solved-by-the-proposition)
     - [The Proposed Function-Name Prefixes](#the-proposed-function-name-prefixes)
     - [Example Code Utilizing The Prefixes](#example-code-utilizing-the-prefixes)
+    - [Preventing Function Pollution](#preventing-function-pollution)
     - [Preventing Parameter Pollution](#preventing-parameter-pollution)
     - [Revision History (History Of Updates To The Document)](#revision-history-history-of-updates-to-the-document)
 
@@ -486,7 +492,7 @@ Zsh ships with a function `add-zsh-hook`. It has the following
 invocation syntax:
 
 ```shell
-add-zsh-hook \[ -L | -dD \] \[ -Uzk \] hook function
+add-zsh-hook [ -L | -dD ] [ -Uzk ] hook function
 ```
 
 The command installs a `function` as one of the supported zsh `hook`
@@ -506,7 +512,7 @@ editor).
 
 The syntax of the call is:
 
-````shell
+```shell
 add-zle-hook-widget [ -L | -dD ] [ -Uzk ] hook
 widgetname
 ```
@@ -552,8 +558,7 @@ values. Additionally, the plugins could use a single hash parameter –
 called `Plugins` – to prevent the pollution even more:
 
 ```shell
- … typeset -gA Plugins # An example value needed by the
-plugin
+ … typeset -gA Plugins # An example value needed by the plugin
 ```
 
 This way all the data of all plugins will be kept in a single parameter,
@@ -694,8 +699,8 @@ The proposition of the standard prefixes is as follows:
       exceptions, the function can be called even as a sequence of
       null bytes:
 
-          ❯ $'\0'() { print hello }
-          ❯ $'\0'
+          ❯ $'0'() { print hello }
+          ❯ $'0'
           hello
 
 3.  `+`: for output functions, i.e.: for functions that print to the
@@ -724,7 +729,7 @@ The proposition of the standard prefixes is as follows:
 /zinc_dmsg "Installed precmd hook with result: $?"
 @zsh-plugin-run-on-unload "add-zsh-hook -d precmd :zinc_precmd"
 +zinc_print "Zinc initialization complete" }
-````
+```
 
 ### Preventing Function Pollution
 
@@ -809,7 +814,8 @@ even more.
 
 ### Revision History (History Of Updates To The Document)
 
-- v1.1.5, 06/11/2020: Changed the `$0=…` assignment to a more straightforward one
+- v1.1.5, 06/11/2020: Changed the `$0=…` assignment to a more
+- straightforward one
 - v1.1.1, 21/02/2020: Added `Binaries Directory` section
 - v1.1, 21/02/2020: Changed the handler-function prefix character to `→`
 - v1.09, 01/29/2020: 1/ Added `Standard Parameter Naming` section
@@ -824,7 +830,8 @@ even more.
 - v0.98, 10/25/2019: 3/ Added `Preventing Function Pollution` section
 - v0.98, 10/25/2019: 4/ Added `Preventing Parameter Pollution` section
 - v0.97, 10/23/2019: Added `Standard Recommended Options` section
-- v0.96, 10/23/2019: Added `@zsh-plugin-run-on-unload` and `@zsh-plugin-run-on-update` calls
+- v0.96, 10/23/2019: Added `@zsh-plugin-run-on-unload` and
+- `@zsh-plugin-run-on-update` calls
 - v0.95, 07/31/2019: Plugin unload function `*_unload_plugin` -→ `*_plugin_unload`
 - v0.94, 07/20/2019: Add initial version of the best practices section
 - v0.93, 07/20/2019: 1/ Add the second line to the `$0` handling.
