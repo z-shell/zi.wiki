@@ -7,33 +7,68 @@
 - [Zsh Plugin Standard Zsh](#zsh-plugin-standard-zsh)
   - [What Is A Zsh Plugin?](#what-is-a-zsh-plugin)
   - [1. Standardized `$0` Handling](#1-standardized-0-handling)
+        - [(**Adoption Status**)](#adoption-status)
   - [2. Functions Directory](#2-functions-directory)
+        - [(**Adoption Status**)](#adoption-status-1)
   - [3. Binaries Directory](#3-binaries-directory)
+        - [(**Adoption Status**)](#adoption-status-2)
   - [4. Unload Function](#4-unload-function)
+        - [(**Adoption Status**)](#adoption-status-3)
   - [5. `@zsh-plugin-run-on-unload` Call](#5-zsh-plugin-run-on-unload-call)
+        - [(**Adoption Status**)](#adoption-status-4)
   - [6. `@zsh-plugin-run-on-update` Call](#6-zsh-plugin-run-on-update-call)
+        - [(**Adoption Status**)](#adoption-status-5)
   - [7. Plugin Manager Activity Indicator](#7-plugin-manager-activity-indicator)
+        - [(**Adoption Status**)](#adoption-status-6)
   - [8. Global Parameter With PREFIX For Make, Configure, Etc.](#8-global-parameter-with-prefix-for-make-configure-etc)
-  - [9. Global Parameter holding the plugin-manager’s capabilities](#9-global-parameter-holding-the-plugin-managers-capabilities)
-
-<details>
-<summary> Zsh Plugin-Programming Best Practices </summary>
-
+        - [(**Adoption Status**)](#adoption-status-7)
+  - [9. Global Parameter holding the plugin manager's capabilities](#9-global-parameter-holding-the-plugin-managers-capabilities)
+        - [(**Adoption Status**)](#adoption-status-8)
   - [Zsh Plugin-Programming Best Practices](#zsh-plugin-programming-best-practices)
     - [Use Of `add-zsh-hook` To Install Hooks](#use-of-add-zsh-hook-to-install-hooks)
     - [Use Of `add-zle-hook-widget` To Install Zle Hooks](#use-of-add-zle-hook-widget-to-install-zle-hooks)
-    - [Standard Parameter Naming](#standard-parameter-naming)
-    - [Standard `Plugins` Hash](#standard-plugins-hash)
     - [Standard Recommended Options](#standard-recommended-options)
     - [Standard Recommended Variables](#standard-recommended-variables)
     - [Standard Function Name-Space Prefixes](#standard-function-name-space-prefixes)
     - [The Problems Solved By The Proposition](#the-problems-solved-by-the-proposition)
     - [The Proposed Function-Name Prefixes](#the-proposed-function-name-prefixes)
     - [Example Code Utilizing The Prefixes](#example-code-utilizing-the-prefixes)
-    - [Preventing Function Pollution](#preventing-function-pollution)
     - [Preventing Parameter Pollution](#preventing-parameter-pollution)
-    - [Use PlgMap\[state\]=1 SomeMap\[state\]=1 some_array\[1\]=state \`\`\`](#use-plgmapstate1-somemapstate1-some_array1state-)
-    - [Use PlgMap\[state\]=1 PlgMap\[SomeMap\*state\]=1](#use-plgmapstate1-plgmapsomemapstate1)
+    - [Revision History (History Of Updates To The Document)](#revision-history-history-of-updates-to-the-document)
+
+<details>
+<summary> Zsh Plugin-Programming Best Practices </summary>
+
+- [Zsh Plugin Standard Zsh](#zsh-plugin-standard-zsh)
+  - [What Is A Zsh Plugin?](#what-is-a-zsh-plugin)
+  - [1. Standardized `$0` Handling](#1-standardized-0-handling)
+        - [(**Adoption Status**)](#adoption-status)
+  - [2. Functions Directory](#2-functions-directory)
+        - [(**Adoption Status**)](#adoption-status-1)
+  - [3. Binaries Directory](#3-binaries-directory)
+        - [(**Adoption Status**)](#adoption-status-2)
+  - [4. Unload Function](#4-unload-function)
+        - [(**Adoption Status**)](#adoption-status-3)
+  - [5. `@zsh-plugin-run-on-unload` Call](#5-zsh-plugin-run-on-unload-call)
+        - [(**Adoption Status**)](#adoption-status-4)
+  - [6. `@zsh-plugin-run-on-update` Call](#6-zsh-plugin-run-on-update-call)
+        - [(**Adoption Status**)](#adoption-status-5)
+  - [7. Plugin Manager Activity Indicator](#7-plugin-manager-activity-indicator)
+        - [(**Adoption Status**)](#adoption-status-6)
+  - [8. Global Parameter With PREFIX For Make, Configure, Etc.](#8-global-parameter-with-prefix-for-make-configure-etc)
+        - [(**Adoption Status**)](#adoption-status-7)
+  - [9. Global Parameter holding the plugin manager's capabilities](#9-global-parameter-holding-the-plugin-managers-capabilities)
+        - [(**Adoption Status**)](#adoption-status-8)
+  - [Zsh Plugin-Programming Best Practices](#zsh-plugin-programming-best-practices)
+    - [Use Of `add-zsh-hook` To Install Hooks](#use-of-add-zsh-hook-to-install-hooks)
+    - [Use Of `add-zle-hook-widget` To Install Zle Hooks](#use-of-add-zle-hook-widget-to-install-zle-hooks)
+    - [Standard Recommended Options](#standard-recommended-options)
+    - [Standard Recommended Variables](#standard-recommended-variables)
+    - [Standard Function Name-Space Prefixes](#standard-function-name-space-prefixes)
+    - [The Problems Solved By The Proposition](#the-problems-solved-by-the-proposition)
+    - [The Proposed Function-Name Prefixes](#the-proposed-function-name-prefixes)
+    - [Example Code Utilizing The Prefixes](#example-code-utilizing-the-prefixes)
+    - [Preventing Parameter Pollution](#preventing-parameter-pollution)
     - [Revision History (History Of Updates To The Document)](#revision-history-history-of-updates-to-the-document)
 
 </details>
@@ -61,14 +96,14 @@ are loaded via Zsh’s `autoload` mechanism (a single function per-file).
 
 From a more broad perspective, a plugin consists of:
 
-1.  A directory containing various files (main script, autoload
+1.  A directory containing various files (the main script, autoload
     functions, completions, Makefiles, backend programs, documentation).
 
-2.  A sourcable script that obtains the path to its directory via `$0`
+2.  A sourceable script that obtains the path to its directory via `$0`
     (see the [next section](#zero-handling) for a related enhancement
     proposal).
 
-3.  A Github (or other site) repository identified by two components
+3.  A Github (or another site) repository identified by two components
     **username**/**pluginname**.
 
 4.  A software package containing any type of command line artifacts –
@@ -77,20 +112,20 @@ From a more broad perspective, a plugin consists of:
 
 Below follow proposed enhancements and codifications of the definition
 of a "Zsh plugin" and the actions of plugin managers – the proposed
-standardization. They cover the information of how to write a Zsh
+standardization. They cover the information on how to write a Zsh
 plugin.
 
 ## 1. Standardized `$0` Handling
 
 To get the plugin’s location, plugins should do:
 
-\`\`\`shell 0="${${(M)0:#/\*}:-$PWD/$0}"
-
-\`\`\`
+```shell
+ 0="${${(M)0:#/\*}:-$PWD/$0}"
+```
 
 The one-line code above will:
 
-1.  Be backwards-compatible with normal `$0` setting and usage.
+1.  Be backward-compatible with normal `$0` setting and usage.
 
 2.  Use `ZERO` if it’s not empty,
 
@@ -109,12 +144,12 @@ The one-line code above will:
       sourcing plugin script, and `0=…​` assignment),
 
     - `unsetopt function_argzero` will be detected (it causes `$0` not
-      to contain plugin-script path, but path to Zsh binary, if not
+      to contain a plugin-script path, but the path to Zsh binary, if not
       overwritten by a `0=…​` assignment),
 
     - `setopt posix_argzero` will be detected (as above).
 
-4.  Use `%N` prompt expansion flag, which always gives absolute path to
+4.  Use the `%N` prompt expansion flag, which always gives an absolute path to
     script,
 
     - plugin manager cannot alter this (no advanced loading of plugin
@@ -134,16 +169,16 @@ A plugin manager will be even able to convert a plugin to a function
 possible – also in an automatic fashion), but performance differences of
 this are yet unclear. It might however provide a use case.
 
-The last, 5th point also allows to use the `$0` handling in scripts
-(i.e. runnables with the hashbang `#!…`) to get the directory in which
+The last, 5th point also allows using the `$0` handling in scripts
+(i.e. runnable with the hashbang `#!…`) to get the directory in which
 the script file resides.
 
-The assignment uses quoting to make it resilient to combination of
+The assignment uses quoting to make it resilient to a combination of
 `GLOB_SUBST` and `GLOB_ASSIGN` options. It’s a standard snippet of code,
 so it has to be always working. When you’ll set e.g.: the `zsh`
-emulation in a function, you in general don’t have to quote assignments.
+emulation in a function, you, in general, don’t have to quote assignments.
 
-**Adoption Status:**
+##### (**Adoption Status**)
 
 > Plugin managers: [ZI](https://github.com/z-shell/zi), [Zinit](https://github.com/zdharma-continuum), [Zpm](https://github.com/zpm-zsh/zpm),
 > [Zgenom](https://github.com/jandamm/zgenom), Zgen (after and if the
@@ -151,7 +186,7 @@ emulation in a function, you in general don’t have to quote assignments.
 
 ## 2. Functions Directory
 
-Despite that the current-standard plugins have their main directory
+Despite that, the current-standard plugins have their main directory
 added to `$fpath`, a more clean approach is being proposed: that the
 plugins use a subdirectory called `functions` to store their completions
 and autoload functions. This will allow a much cleaner design of
@@ -159,42 +194,48 @@ plugins. For example, [z-shell/zflai](https://github.com/z-shell/zflai)
 suffers from this issue – it has all of its autoload functions in the
 main directory of the plugin.
 
-The plugin manager should add such directory to `$fpath`. The lack of
+The plugin manager should add such a directory to `$fpath`. The lack of
 support of the current plugin managers can be easily resolved via the
 [indicator](#indicator):
 
-\`\`\`shell } \`\`\`
+```shell
+if [[ ${zsh_loaded_plugins[-1]} != */kalc && -z ${fpath[(r)${0:h}/functions]} ]] {
+    fpath+=( "${0:h}/functions" )
+}
+```
 
 or, via use of the `PMSPEC` [parameter](#pmspec):
 
-\`\`\`shell if \[\[ $PMSPEC != **f** \]\] { } \`\`\`
+```shell
+if [[ $PMSPEC != *f* ]] {
+    fpath+=( "${0:h}/functions" )
+}
+```
 
-Above snippet added to the `plugin.zsh` file will add the directory to
-the `$fpath` with the compatibiliy with any new plugin managers
+The above snippet added to the `plugin.zsh` file will add the directory to
+the `$fpath` with the compatibility with any new plugin managers
 preserved.
 
-Existence of the `functions` subdirectory cancels the normal adding of
+The existence of the `functions` subdirectory cancels the normal adding of
 the main plugin directory to `$fpath`.
 
-**Adoption Status:**
+##### (**Adoption Status**)
 
-> Plugin managers: [ZI](https://github.com/z-shell/zi), [Zpm](https://github.com/zpm-zsh/zpm),
-
-    [Zgenom](https://github.com/jandamm/zgenom).
+> Plugin managers: [ZI](https://github.com/z-shell/zi), [Zpm](https://github.com/zpm-zsh/zpm), [Zgenom](https://github.com/jandamm/zgenom).
 
 ## 3. Binaries Directory
 
 Plugins sometimes provide a runnable script or program, either for their
-internal use or for the end user. It is proposed that for the latter,
+internal use or for the end-user. It is proposed that for the latter,
 the plugin shall use a `bin/` subdirectory inside its main dir (it is
 recommended, that for internal use, the runnable be called via the `$0`
-value obtained as described above). The runnable should be put into the
+the value obtained as described above). The runnable should be put into the
 directory with a `+x` access right assigned.
 
 The task of the plugin manager should be:
 
 1.  Before sourcing the plugin’s script it should test, if the `bin/`
-    directory exists within the plugin directory.
+    the directory exists within the plugin directory.
 
 2.  If it does, it should add the directory to `$PATH`.
 
@@ -209,9 +250,13 @@ The task of the plugin manager should be:
 The `$PMSPEC` code letter for the feature is `b`, and it allows for the
 plugin to handle the `$PATH` extending itself, via, e.g.:
 
-\`\`\`shell if \[\[ $PMSPEC != **b** \]\] { } \`\`\`
+```shell
+if [[ $PMSPEC != *b* ]] {
+    path+=( "${0:h}/bin" )
+}
+```
 
-**Adoption Status:**
+##### (**Adoption Status**)
 
 > Plugin managers: [Zpm](https://github.com/zpm-zsh/zpm), [Zgenom](https://github.com/jandamm/zgenom) (when you set `ZGENOM_AUTO_ADD_BIN=1`).
 
@@ -231,15 +276,15 @@ loading a plugin are possible to undo only by a dedicated function.
 However, an interesting compromise approach is available – to withdraw
 only the special effects of loading a plugin via the dedicated,
 plugin-provided function and leave the rest to the plugin manager. The
-value of such approach is that maintaining of such function (if it is to
+value of such an approach is that maintaining psuch function (if it is to
 withdraw **all** plugin side-effects) can be a daunting task requiring
-constant monitoring of it during the plugin develoment process.
+constant monitoring of it during the plugin development process.
 
 Note that the unload function should contain `unfunction $0` (or better
-`unfunction kalc_plugin_unload` etc., for copatibility with the
+`unfunction kalc_plugin_unload` etc., for compatibility with the
 `*_argzero` options), to also delete the function itself.
 
-**Adoption Status:**
+##### (**Adoption Status**)
 
 1.  One plugin manager, ZI, implements plugin unloading and calls the
     function.
@@ -269,11 +314,13 @@ Note that the unload function should contain `unfunction $0` (or better
 The plugin manager can provide a function `@zsh-plugin-run-on-unload`
 which has the following call syntax:
 
-\`\`\`shell \`\`\`
+```shell
+@zsh-plugin-run-on-unload "{code-snippet-1}" "{code-snippet-2}" …
+```
 
 The function registers pieces of code to be run by the plugin manager
 **on unload of the plugin**. The execution of the code should be done by
-the `eval` builtin in the same order as they are passed to the call.
+the `eval` built in the same order as they are passed to the call.
 
 The code should be executed in the plugin’s directory, in the current
 shell.
@@ -282,7 +329,7 @@ The mechanism thus provides another way, side to the [unload
 function](#unload-fun), for the plugin to participate in the process of
 unloading it.
 
-**Adoption Status:**
+##### (**Adoption Status**)
 
 It’s a recent addition to the standard and only one plugin manager,
 ZI, implements it.
@@ -292,16 +339,18 @@ ZI, implements it.
 The plugin manager can provide a function `@zsh-plugin-run-on-update`
 which has the following call syntax:
 
-\`\`\`shell \`\`\`
+```shell
+@zsh-plugin-run-on-update "{code-snippet-1}" "{code-snippet-2}" …
+```
 
 The function registers pieces of code to be run by the plugin manager on
-update of the plugin. The execution of the code should be done by the
-`eval` builtin in the same order as they are passed to the call.
+the update of the plugin. The execution of the code should be done by the
+`eval` built in the same order as they are passed to the call.
 
 The code should be executed in the plugin’s directory, possibly in a
 subshell **after downloading any new commits** to the repository.
 
-**Adoption Status:**
+##### (**Adoption Status**)
 
 It’s a recent addition to the standard and only one plugin manager,
 ZI, implements it.
@@ -323,20 +372,24 @@ dependencies from resources it provides. For example, `pure` prompt
 provides `zsh-async` dependency library within its source tree, which is
 normally a separate project. Consequently, the prompt can decide to
 source its private copy of `zsh-async`, having also reliable `$0`
-defined by previous section (note: `pure` doesn’t normally do this).
+defined by the previous section (note: `pure` doesn’t normally do this).
 
 The second item allows a plugin to e.g. set up `$fpath`, knowing that
 plugin manager will not handle this:
 
-\`\`\`shell } \`\`\`
+```shell
+if [[ ${zsh_loaded_plugins[-1]} != */kalc && -z ${fpath[(r)${0:h}]} ]] {
+    fpath+=( "${0:h}" )
+}
+```
 
-This will allow user to reliably source the plugin without using a
+This will allow users to reliably source the plugin without using a
 plugin manager. The code uses the wrapping braces around variables
 (i.e.: e.g.: `${fpath…}`) to make it compatible with the `KSH_ARRAYS`
 option and the quoting around `${0:h}` to make it compatible with the
 `SH_WORD_SPLIT` option.
 
-**Adoption Status:**
+##### (**Adoption Status**)
 
 1.  Plugin managers: [ZI](https://github.com/z-shell/zi), [Zinit](https://github.com/zdharma-continuum), [Zpm](https://github.com/zpm-zsh/zpm),
     [Zgenom](https://github.com/jandamm/zgenom), Zgen (after and if the
@@ -353,13 +406,13 @@ directories `$ZPFX/bin`, `$ZPFX/lib`, `$ZPFX/share`, etc. Suggested name
 of the directory is `polaris` (e.g.: ZI uses this name and places
 this directory at `~/.zi/polaris` by default).
 
-User can then configure hooks (feature of e.g. zplug and ZI) to
+Users can then configure hooks (a feature of e.g. zplug and ZI) to
 invoke e.g. `make PREFIX=$ZPFX install` at clone & update of the plugin
 to install software like e.g.
 [tj/git-extras](https://github.com/tj/git-extras). This is a developing
 role of Zsh plugin managers as package managers, where `.zshrc` has a
 similar role to Chef or Puppet configuration and allows to **declare**
-system state, and have the same state on different accounts / machines.
+system state, and have the same state on different accounts/machines.
 
 No-narration facts-list related to `$ZPFX`:
 
@@ -375,17 +428,17 @@ No-narration facts-list related to `$ZPFX`:
 
 6.  `zplug … hook-build:"make PREFIX=$PFX install"`
 
-**Adoption Status:**
+##### (**Adoption Status**)
 
 > Plugin managers: [ZI](https://github.com/z-shell/zi), [Zinit](https://github.com/zdharma-continuum), [Zpm](https://github.com/zpm-zsh/zpm), [Zgenom](https://github.com/jandamm/zgenom).
 
-## 9. Global Parameter holding the plugin-manager’s capabilities
+## 9. Global Parameter holding the plugin manager's capabilities
 
 The above paragraphs of the standard spec each constitute a capability,
 a feature of the plugin manager. It would make sense that the
 capabilities are somehow discoverable. To address this, a global
 parameter called `PMSPEC` (from _plugin-manager specification_) is
-proposed. It can hold the following latin letters each informing the
+proposed. It can hold the following Latin letters each informing the
 plugin, that the plugin manager has support for a given feature:
 
 - `0` – the plugin manager provides the `ZERO` parameter,
@@ -398,9 +451,9 @@ plugin, that the plugin manager has support for a given feature:
 
 - `U` - … the `@zsh-plugin-run-on-unload` call,
 
-- `p` – … the `@zsh-plugin-run-on-update` call,
+- `p` – … the `@zsh-plugin-run-on-update` call,
 
-- `i` – … the `zsh_loaded_plugins` activity indicator,
+- `i` – … the `zsh_loaded_plugins` activity indicator,
 
 - `P` – … the `ZPFX` global parameter,
 
@@ -411,9 +464,13 @@ The contents of the parameter describing a fully-compliant plugin
 manager should be: `0fuUpiPs`. The plugin can then verify the support
 by, e.g.:
 
-\`\`\`shell if \[\[ $PMSPEC != **f** \]\] { } \`\`\`
+```shell
+if [[ $PMSPEC != *f* ]] {
+    fpath+=( "${0:h}/functions" )
+}
+```
 
-**Adoption Status:**
+##### (**Adoption Status**)
 
 > Plugin managers: [ZI](https://github.com/z-shell/zi), [Zinit](https://github.com/zdharma-continuum), [Zpm](https://github.com/zpm-zsh/zpm), [Zgenom](https://github.com/jandamm/zgenom).
 
@@ -428,7 +485,9 @@ practices information in this section.
 Zsh ships with a function `add-zsh-hook`. It has the following
 invocation syntax:
 
-\`\`\`shell add-zsh-hook \[ -L | -dD \] \[ -Uzk \] hook function \`\`\`
+```shell
+add-zsh-hook \[ -L | -dD \] \[ -Uzk \] hook function
+```
 
 The command installs a `function` as one of the supported zsh `hook`
 entries. which are one of: `chpwd`, `periodic`, `precmd`, `preexec`,
@@ -447,25 +506,27 @@ editor).
 
 The syntax of the call is:
 
-\`\`\`shell add-zle-hook-widget \[ -L | -dD \] \[ -Uzk \] hook
-widgetname \`\`\`
+````shell
+add-zle-hook-widget [ -L | -dD ] [ -Uzk ] hook
+widgetname
+```
 
 The call resembles the syntax of the `add-zsh-hook` function. The only
-difference is that it takes a `widgetname`, not a function name, and
+the difference is that it takes a `widgetname`, not a function name, and
 that the `hook` is being one of: `isearch-exit`, `isearch-update`,
 `line-pre-redraw`, `line-init`, `line-finish`, `history-line-set`, or
 `keymap-select`. Their meaning is explained in the [Zsh
 documentation](http://zsh.sourceforge.net/Doc/Release/Zsh-Line-Editor.html#Special-Widgets).
 
-The use of this function is recommended because it allows to install
+The use of this function is recommended because it allows installing
 **multiple** hooks per each `hook` entry. Before introducing the
 `add-zle-hook-widget` function the "normal" way to install a hook was to
-define widget with the name of one of the special widgets. Now, after
+define a widget with the name of one of the special widgets. Now, after
 the function has been introduced in Zsh `5.3` it should be used instead.
 
 ### Standard Parameter Naming
 
-There’s a convention already present in the Zsh world – to name array
+There’s a convention already present in the Zsh world – to name array
 variables lowercase and scalars uppercase. It’s being followed by e.g.:
 the Zsh manual and the Zshell itself (e.g.: `REPLY` scalar and `reply`
 array, etc.). The requirement for the scalars to be uppercase should be,
@@ -476,11 +537,11 @@ scalars, not only arrays.
 An extension to the convention is being proposed: to name associative
 arrays (i.e.: hashes) capitalized, i.e.: with only first letter
 uppercase and the remaining letters lowercase. See [the next
-section](#std-hash) for an example of such hash. In case of the name
+section](#std-hash) for an example of such hash. In the case of the name
 consisting of multiple words each of them should be capitalized, e.g.:
 `typeset -A MyHash`.
 
-This convention will increase code readibility and bring order to it.
+This convention will increase code readability and bring order to it.
 
 ### Standard `Plugins` Hash
 
@@ -490,11 +551,13 @@ prevention](#params) the plugin could use a hash to store the different
 values. Additionally, the plugins could use a single hash parameter –
 called `Plugins` – to prevent the pollution even more:
 
-\`\`\`shell … typeset -gA Plugins # An example value needed by the
-plugin \`\`\`
+```shell
+ … typeset -gA Plugins # An example value needed by the
+plugin
+```
 
 This way all the data of all plugins will be kept in a single parameter,
-available for easy examination and overview (via e.g.: `vared Plugins`)
+available for easy examination and overview (via e.g.: `varied Plugins`)
 and also not polluting the namespace.
 
 ### Standard Recommended Options
@@ -502,20 +565,22 @@ and also not polluting the namespace.
 The following code snippet is recommended to be included at the
 beginning of each of the main functions provided by the plugin:
 
-\`\`\`shell emulate -L zsh setopt extended_glob warn_create_global
-typeset_silent \\ no_short_loops rc_quotes no_auto_pushd \`\`\`
+```shell
+ emulate -L zsh setopt extended_glob warn_create_global
+typeset_silent \\ no_short_loops rc_quotes no_auto_pushd
+```
 
 It resets all the options to their default state according to the `zsh`
-emulation mode, with use of the `local_options` option – so the options
+emulation mode, with the use of the `local_options` option – so the options
 will be restored to their previous state when leaving the function.
 
 It then alters the emulation by `6` different options:
 
 - `extended_glob` – enables one of the main Zshell features – the
-  advanced, built-in regex-like globing mechanism,
+  the advanced, built-in regex-like globing mechanism,
 
 - `warn_create_global` – enables warnings to be printed each time a
-  (global) variable is defined without being explicitly defined by a
+  (global) the variable is defined without being explicitly defined by a
   `typeset`, `local`, `declare`, etc. call; it allows to catch typos
   and missing localizations of the variables and thus prevents from
   writing a bad code,
@@ -523,7 +588,7 @@ It then alters the emulation by `6` different options:
 - `typeset_silent` – it allows to call `typeset`, `local`, etc.
   multiple times on the same variable; without it the second call
   causes the variable contents to be printed first; using this option
-  allows to declare variables inside loops, near the place of their
+  allows declaring variables inside loops, near the place of their
   use, which sometimes helps to write a more readable code,
 
 - `no_short_loops` – disables the short-loops syntax; this is done
@@ -544,10 +609,12 @@ It then alters the emulation by `6` different options:
 ### Standard Recommended Variables
 
 It’s good to localize the following variables at the entry of the main
-function of a plugin:
+the function of a plugin:
 
-\`\`\`shell local MATCH REPLY; integer MBEGIN MEND local -a match mbegin
-mend reply \`\`\`
+```shell
+local MATCH REPLY; integer MBEGIN MEND local -a match mbegin
+mend reply
+```
 
 The variables starting with `m` and `M` are being used by the
 substitutions utilizing `(#b)` and `(#m)` flags, respectively. They
@@ -563,16 +630,16 @@ localize them in the main function.
 
 ### Standard Function Name-Space Prefixes
 
-The recommendation is purely subjective opinion of the author. It can
+The recommendation is purely the subjective opinion of the author. It can
 evolve – if you have any remarks, don’t hesitate to [fill
 them](https://github.com/z-shell/zi/issues/new).
 
 ### The Problems Solved By The Proposition
 
-However when adopted, the proposition will solve the following issues:
+However, when adopted, the proposition will solve the following issues:
 
 1.  Using the underscore `_` to namespace functions – this isn’t the
-    right thing to do because the prefix is being already used by the
+    the right thing to do because the prefix is being already used by the
     completion functions, so the namespace is already filled up greatly
     and the plugin functions get lost in it.
 
@@ -611,7 +678,7 @@ The proposition of the standard prefixes is as follows:
       allow colons in file names, so it wasn’t possible to name an
       autoload function this way,
 
-    - the arrow has a rationale behind – it denotes the execution
+    - the arrow has a rationale behind it – it denotes the execution
       **coming back** to the function at a later time, after it has
       been registered as a callback or a handler,
 
@@ -635,27 +702,29 @@ The proposition of the standard prefixes is as follows:
     standard output and error or to a log, etc. Example function name:
     `+prompt_zinc_output_segment`.
 
-4.  `/`: for debug functions, i.e: for functions that output debug
+4.  `/`: for debugging functions, i.e: for functions that output debugs
     messages to the screen or to a log or e.g.: gather some debug data.
     **Note:** the slash makes it impossible for such functions to be
     auto-loaded via the `autoload` mechanism. It is somewhat risky to
-    assume, that this will never be needed for the functions, however
+    assume, that this will never be needed for the functions, however,
     the limited number of available ASCII characters justifies such
     allocation. Example function name: `/prompt_zinc_dmsg`.
 
 5.  `@`: for API-like functions, i.e: for functions that are on a
     boundary to a subsystem and expose its functionality through a
-    well-defined, in general fixed interface. For example this plugin
+    well-defined, in general, fixed interface. For example this plugin
     standard [defines](#update-register-call) the function
     `@zsh-plugin-run-on-update`, which is exposing a plugin manager’s
     functionality in a well-defined way.
 
 ### Example Code Utilizing The Prefixes
 
-\`\`\`shell .zinc_register_hooks() { add-zsh-hook precmd :zinc_precmd
+```shell
+.zinc_register_hooks() { add-zsh-hook precmd :zinc_precmd
 /zinc_dmsg "Installed precmd hook with result: $?"
 @zsh-plugin-run-on-unload "add-zsh-hook -d precmd :zinc_precmd"
-+zinc_print "Zinc initialization complete" } \`\`\`
++zinc_print "Zinc initialization complete" }
+````
 
 ### Preventing Function Pollution
 
@@ -667,17 +736,19 @@ The following snippet of code, when added at the beginning of the main
 function will automatically unset the sub-functions when leaving the
 main function:
 
-\`\`\`shell # Don’t leak any functions typeset -g prjef prjef=(
+```shell
+# Don’t leak any functions typeset -g prjef prjef=(
 ${(k)functions} ) trap "unset -f — \\"\\${(k)functions\[@\]:|prjef}"
 &>/dev/null; unset prjef" EXIT trap "unset
 -f — \\"\\${(k)functions\[@\]:|prjef}" &>/dev/null; unset prjef; return
-1" INT \`\`\`
+1" INT
+```
 
 Replace the `prj*` prefix with your project name, e.g.: `rustef` for a
 `rust`-related plugin. The `*ef` stands for "entry functions". The
 snippet works as follows:
 
-1.  The line `prjef=( ${(k)functions} )` remembers all the functions
+1.  The line `prjef=( ${(k)functions} )` remember all the functions
     that are currently defined – which means that the list excludes the
     functions that are to be yet defined by the body of the main
     function.
@@ -685,8 +756,8 @@ snippet works as follows:
 2.  The code `unset -f -- "${(k)functions[@]:|prjef}"` first does an
     subtraction of array contents – the `:|` substitution operator – of
     the functions that are defined at the moment of leaving of the
-    function (the `trap`-s invoke the code in this moment) with the list
-    of functions from the start of the main function – the ones stored
+    function (the `trap`-s invoke the code at this moment) with the list
+    of functions from the start of the main function – the ones stored
     in the variables `$prjef`.
 
 3.  It then unsets the resulting list of the functions – being only the
@@ -694,7 +765,7 @@ snippet works as follows:
     `unset -f …`.
 
 This way the functions defined by the body of the main (most often an
-autoload) function will be only set during the execution of the
+autoload) the function will be only set during the execution of the
 function.
 
 ### Preventing Parameter Pollution
@@ -706,21 +777,30 @@ when the number of the parameters grows one might want to limit it.
 With the following method, only a single global parameter per plugin can
 be sufficient:
 
-\`\`\`shell typeset -A PlgMap typeset -A SomeMap typeset -a some_array
+```shell
+typeset -A PlgMap
+typeset -A SomeMap
+typeset -a some_array
 
-### Use PlgMap\[state\]=1 SomeMap\[state\]=1 some_array\[1\]=state \`\`\`
+# Use
+PlgMap[state]=1
+SomeMap[state]=1
+some_array[1]=state
+```
 
 can be converted into:
 
-\`\`\`shell typeset -A PlgMap
+```shell
+typeset -A PlgMap
 
-### Use PlgMap\[state\]=1 PlgMap\[SomeMap\*state\]=1
-
-PlgMap\[some_array\*1\]=state \`\`\`
+# Use PlgMap[state]=1
+PlgMap[SomeMap*state]=1
+PlgMap[some_array*1]=state
+```
 
 The use of this method is very unproblematic. The author reduced the
-number of global parameters in one of projects by 21 by using an
-automatic conversion with Vim substitution patterns with back references
+number of global parameters in one of the projects by 21 by using an
+automatic conversion with Vim substitution patterns with backreferences
 without any problems.
 
 Following the [Standard Plugins Hash](#std-hash) section, the plugin
@@ -729,34 +809,29 @@ even more.
 
 ### Revision History (History Of Updates To The Document)
 
-v1.1.5, 06/11/2020: Changed the `$0=…` assignment to a more
-straightforward one
-v1.1.1, 21/02/2020: Added `Binaries Directory` section
-v1.1, 21/02/2020: Changed the handler-function prefix character to `→`
-v1.09, 01/29/2020: 1/ Added `Standard Parameter Naming` section
-v1.09, 01/29/2020: 2/ Added `Standard Plugins Hash` section
-v1.08, 01/29/2020: Added the `PMSPEC` section
-v1.07, 01/29/2020: Added the `functions`-directory section
-v1.05, 11/22/2019: Restored the quoting to the `$0` assignments +
-justification
-v1.0, 11/22/2019: Removed quoting from the `$0` assignments
-v0.99, 10/26/2019: Added `Adoption Status` sub-sections
-v0.98, 10/25/2019: 1/ Added `Standard Recommended Variables` section
-v0.98, 10/25/2019: 2/ Added `Standard Function Name-Space Prefixes`
-section
-v0.98, 10/25/2019: 3/ Added `Preventing Function Pollution` section
-v0.98, 10/25/2019: 4/ Added `Preventing Parameter Pollution` section
-v0.97, 10/23/2019: Added `Standard Recommended Options` section
-v0.96, 10/23/2019: Added `@zsh-plugin-run-on-unload` and
-`@zsh-plugin-run-on-update` calls
-v0.95, 07/31/2019: Plugin unload function `*_unload_plugin` -→
-`*_plugin_unload`
-v0.94, 07/20/2019: Add initial version of the best practices section
-v0.93, 07/20/2019: 1/ Add the second line to the `$0` handling.
-v0.93, 07/20/2019: 2/ Reformat to 80 columns
-v0.92, 07/14/2019: 1/ Rename LOADED_PLUGINS to zsh_loaded_plugins.
-v0.92, 07/14/2019: 2/ Suggest that $ZPFX is optional.
-v0.91, 06/02/2018: Fix the link to the PDF for Github.
-v0.9, 12/12/2017: Remove ZERO references (wrong design), add TOC.
+- v1.1.5, 06/11/2020: Changed the `$0=…` assignment to a more straightforward one
+- v1.1.1, 21/02/2020: Added `Binaries Directory` section
+- v1.1, 21/02/2020: Changed the handler-function prefix character to `→`
+- v1.09, 01/29/2020: 1/ Added `Standard Parameter Naming` section
+- v1.09, 01/29/2020: 2/ Added `Standard Plugins Hash` section
+- v1.08, 01/29/2020: Added the `PMSPEC` section
+- v1.07, 01/29/2020: Added the `functions`-directory section
+- v1.05, 11/22/2019: Restored the quoting to the `$0` assignments + justification
+- v1.0, 11/22/2019: Removed quoting from the `$0` assignments
+- v0.99, 10/26/2019: Added `Adoption Status` sub-sections
+- v0.98, 10/25/2019: 1/ Added `Standard Recommended Variables` section
+- v0.98, 10/25/2019: 2/ Added `Standard Function Name-Space Prefixes` section
+- v0.98, 10/25/2019: 3/ Added `Preventing Function Pollution` section
+- v0.98, 10/25/2019: 4/ Added `Preventing Parameter Pollution` section
+- v0.97, 10/23/2019: Added `Standard Recommended Options` section
+- v0.96, 10/23/2019: Added `@zsh-plugin-run-on-unload` and `@zsh-plugin-run-on-update` calls
+- v0.95, 07/31/2019: Plugin unload function `*_unload_plugin` -→ `*_plugin_unload`
+- v0.94, 07/20/2019: Add initial version of the best practices section
+- v0.93, 07/20/2019: 1/ Add the second line to the `$0` handling.
+- v0.93, 07/20/2019: 2/ Reformat to 80 columns
+- v0.92, 07/14/2019: 1/ Rename LOADED_PLUGINS to zsh_loaded_plugins.
+- v0.92, 07/14/2019: 2/ Suggest that $ZPFX is optional.
+- v0.91, 06/02/2018: Fix the link to the PDF for Github.
+- v0.9, 12/12/2017: Remove ZERO references (wrong design), add TOC.
 
 Reminder: The date format that uses slashes is `MM/DD/YYYY`.
