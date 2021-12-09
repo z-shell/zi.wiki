@@ -196,9 +196,7 @@ Despite that, the current-standard plugins have their main directory
 added to `$fpath`, a more clean approach is being proposed: that the
 plugins use a subdirectory called `functions` to store their completions
 and autoload functions. This will allow a much cleaner design of
-plugins. For example, [z-shell/zflai](https://github.com/z-shell/zflai)
-suffers from this issue – it has all of its autoload functions in the
-main directory of the plugin.
+plugins.
 
 The plugin manager should add such a directory to `$fpath`. The lack of
 support of the current plugin managers can be easily resolved via the
