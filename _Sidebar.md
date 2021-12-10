@@ -64,6 +64,6 @@
 
 - [Zsh Plugin Standard](Zsh-Plugin-Standard)
 - [Zsh Native Scripting Handbook](Zsh-Native-Scripting-Handbook)
-- [Code Documentation](Code-Documentation)
+- [ZI Code Documentation](Code-Documentation)
 
 </details>
