@@ -4,10 +4,9 @@
 * [Home](Home)
 * [Introduction](Introduction)
   * [Usage](Usage)
-* [The Syntax](For-Syntax)
-* [How to Use](How-to-Use)
-* [Commands](ZI-Commands)
-* [Hints & Tips](Hints-&-Tips)
+  * [The Syntax](For-Syntax)
+  * [Commands](ZI-Commands)
+  * [Hints & Tips](Hints-&-Tips)
 
 </details>
 
