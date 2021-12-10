@@ -307,5 +307,3 @@ myscript () {
         } "$@"
 }
 ```
-
-[]( vim:set ft=markdown fo+=an1 autoindent tw=77: )
