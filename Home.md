@@ -5,6 +5,8 @@
 ❮ ZI ❯ Documentation
 </h1>
 
+[![asciicast](https://asciinema.org/a/QcC3gmoOqIkMdPJ7J9v6hiWGf.svg)](https://asciinema.org/a/QcC3gmoOqIkMdPJ7J9v6hiWGf)
+
 **Here is the list of people who contributed to documentation so far:**
 
 - [ss-o](https://github.com/ss-o)
