@@ -3,7 +3,7 @@
 
 * [Home](Home)
 * [Introduction](Introduction)
-* [Usage](Usage)
+  * [Usage](Usage)
 * [The Syntax](For-Syntax)
 * [How to Use](How-to-Use)
 * [Commands](ZI-Commands)
@@ -64,11 +64,6 @@
 
 - [Zsh Plugin Standard](Zsh-Plugin-Standard)
 - [Zsh Native Scripting Handbook](Zsh-Native-Scripting-Handbook)
-
 - [Code Documentation](Code-Documentation)
-  - [zi.zsh](zi.zsh)
-  - [lib/zsh/side.zsh](side.zsh)
-  - [lib/zsh/install.zsh](install.zsh)
-  - [lib/zsh/autoload.zsh](autoload.zsh)
 
 </details>
