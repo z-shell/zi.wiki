@@ -1,9 +1,15 @@
-# Annexes
-
 ## What Are They?
 
-They are [ZI Extensions](https://github.com/search?q=topic%3Azi-annex+org%3Az-shell&type=Repositories). An annex is added to ZI by simply loading it
-just as any other plugin.
+They are [extensions](https://github.com/z-shell/z-annexes) which can be simply added to increase functionality.
+
+- [z-a-bin-gem-node](z-a-bin-gem-node)
+- [z-a-meta-plugins](z-a-meta-plugins)
+- [z-a-patch-dl](z-a-patch-dl)
+- [z-a-man](z-a-man)
+- [z-a-test](z-a-test)
+- [z-a-submods](z-a-submods)
+- [z-a-eval](z-a-eval)
+- [z-a-rust](z-a-rust)
 
 ## What Can They Do?
 
@@ -27,8 +33,7 @@ just as any other plugin.
 ## How To Code Them?
 
 Below is an example body of an `atclone` hook (taken from
-[**zi/z-a-submods**](https://github.com/z-shell/z-a-submods) annex). It
-shows how to:
+[**zi/z-a-submods**](https://github.com/z-shell/z-a-submods) annex). It shows how to:
 
 1. Obtain the arguments passed to the hook.
 
@@ -43,7 +48,7 @@ shows how to:
 ```zsh
 emulate -L zsh -o extendedglob -o warncreateglobal -o typesetsilent
 
-[[ -z "${ZINIT_ICE[submods]}" ]] && return 0
+[[ -z "${ZI_ICE[submods]}" ]] && return 0
 
 # (1) – get arguments
 [[ "$1" = plugin ]] && \
@@ -52,13 +57,13 @@ emulate -L zsh -o extendedglob -o warncreateglobal -o typesetsilent
 
 # (2) – we're interested only in plugins/snippets
 # which have the submods'' ice in their load command
-[[ -z ${ZINIT_ICE[submods]} ]] && return 0
+[[ -z ${ZI_ICE[submods]} ]] && return 0
 
 local -a mods parts
 local mod
 
 # (3) – process the submods'' ice
-mods=( ${(@s.;.)ZINIT_ICE[submods]} )
+mods=( ${(@s.;.)ZI_ICE[submods]} )
 for mod in "${mods[@]}"; do
     parts=( "${(@s:->:)mod}" )
     # (4) Remove only leading and trailing whitespace
@@ -72,9 +77,7 @@ done
 ```
 
 The recommended method of creating a hook is to place its body into a file that
-starts with a right arrow `→` ([more
-information](http://z-shell.github.io/Zsh-100-Commits-Club/Zsh-Plugin-Standard.html#namespacing),
-and also a `za-` prefix, e.g. `→za-myproject-atclone-hook` and then to mark it
+starts with a right arrow `→` ([more information](https://github.com/z-shell/zi/wiki/Zsh-Plugin-Standard#the-proposed-function-name-prefixes), and also a `za-` prefix, e.g. `→za-myproject-atclone-hook` and then to mark it
 for autoloading via `autoload -Uz →za-myproject-atclone-hook`. Then register the
 hook (presumably in the `myproject.plugin.zsh` file) with the API call:
 `@zi-register-annex`:
