@@ -299,7 +299,7 @@ the plugin.
 The ice `lucid` causes the under-prompt message saying `Loaded zsh-users/zsh-autosuggestions` that normally appears for every Turbo-loaded
 plugin to not show.
 
-### A Quick Glance At The [The-Syntax](https://z-shell-github.io/zi/wiki/The-Syntax/)
+### A Quick Glance At The [The-Syntax](The-Syntax/)
 
 This introduction is based on the classic, two-command syntax (`zi ice …; zi load/light/snippet …`) of ZI. However, there's also available a
 recently added so-called _for-syntax_. It is the right moment to take a glance at
@@ -313,17 +313,14 @@ zi wait lucid atload'_zsh_autosuggest_start' light-mode for \
 The syntax is a more concise one. The single command will work exactly the same
 as the previous classic-syntax invocation. It also allows solving some typical
 problems when using ZI, like providing common/default ices for a set of
-plugins or [sourcing multiple files](https://z-shell.github.io/zi/wiki/Sourcing-multiple-files/).
+plugins or [sourcing multiple files](Sourcing-multiple-files/).
 For more information refer to the page dedicated to the new syntax
 ([here](The-Syntax/)).
 
 ### Turbo-Loading Sophisticated Prompts
 
-For some, mostly advanced themes the initialization of the prompt is being done
-in a `precmd`-hook, i.e.; in a function that's gets called before each prompt.
-The hook is installed by the
-[add-zsh-hook](http://z-shell.github.io/zi/wiki/zsh-plugin-standard/#use_of_add-zsh-hook_to_install_hooks)
-Zsh function by adding its name to the `$precmd_functions` array.
+For some, mostly advanced themes the initialization of the prompt is being done in a `precmd`-hook, i.e.;
+in a function that's gets called before each prompt. The hook is installed by the [add-zsh-hook](Zsh-Plugin-Standard/#use_of_add-zsh-hook_to_install_hooks) Zsh function by adding its name to the `$precmd_functions` array.
 
 To make the prompt fully initialized after Turbo loading in the middle of the
 prompt (the same situation as with the `zsh-autosuggestions` plugin), the hook
