@@ -4,7 +4,7 @@
 * [Home](Home)
   * [Usage](Usage)
   * [Introduction](Introduction)
-  * [The Syntax](For-Syntax)
+  * [The Syntax](The-Syntax)
   * [Commands](ZI-Commands)
   * [Hints & Tips](Hints-&-Tips)
 
