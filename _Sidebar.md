@@ -1,18 +1,12 @@
 - [Home](Home)
-
-  - [Usage](Usage)
+- [Usage](Usage)
   - [Introduction](Introduction)
   - [The Syntax](The-Syntax)
   - [Commands](ZI-Commands)
   - [Hints & Tips](Hints-&-Tips)
 
-    <details open="open">
-    <summary> Extensions </summary>
-
-  - [Packages](ZI-Packages)
-  - [Annexes](Annexes)
-
-    </details>
+- [Packages](ZI-Packages)
+- [Annexes](Annexes)
 
     <details open="open">
     <summary> Use Cases </summary>
