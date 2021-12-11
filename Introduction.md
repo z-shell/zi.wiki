@@ -61,17 +61,9 @@ avoid code dedicated to Oh My Zsh and Prezto, and also to other frameworks. This
 gives profits in performance of `ZI`, it is really fast and also compact
 (causing low memory footprint and short loading time).
 
-## Some Ice-Modifiers
+## Ice-Modifiers
 
-The command `zi ice` provides ice-modifiers for single next command (see
-the README subsection
-[**ice-modifiers**](https://github.com/z-shell/zi/wiki#ice-modifiers)). The
-logic is that "ice" is something that’s added (e.g. to a drink or a
-coffee) – and in the ZI sense this means that ice is a modifier added to
-the next ZI command, and also something that melts (so it doesn’t last
-long) – and in the ZI use it means that the modifier lasts for only single
-next ZI command. Using one other ice-modifier "**pick**" users can
-explicitly **select the file to source**:
+The command `zi ice` provides ice-modifiers for single next command (see [**ice-modifiers**](https://github.com/z-shell/zi/wiki/The-Syntax#ice-modifiers)). The logic is that "ice" is something that’s added (e.g. to a drink or a coffee) – and in the ZI sense this means that ice is a modifier added to the next ZI command, and also something that melts (so it doesn’t last long) – and in the ZI use it means that the modifier lasts for only single next ZI command. Using one other ice-modifier "**pick**" users can explicitly **select the file to source**:
 
 ```zsh
 zi ice svn pick"init.zsh"
