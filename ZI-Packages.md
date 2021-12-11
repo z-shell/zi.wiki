@@ -1,5 +1,3 @@
-# ZI Packages
-
 ## Introduction
 
 ZI can install from so-called _packages_ – GitHub repositories holding
@@ -21,7 +19,7 @@ The motivation for adding such functionality was:
    - automatically provide _shims_ (i.e.: forwarder scripts) for the binaries,
    - extend `$PATH` to expose the binaries, and more.
 
-3. In general, ZI has many hooks which allow surprising things, however their
+3. In general, ZI has many hooks which allow surprising things, however, their
    content often evolves to a gradually better and better one and it's hard to
    keep track of the current version of them.
 
@@ -49,7 +47,7 @@ zi pack for fzf
 to get the complete setup of the fuzzy finder, including:
 
 - the completion,
-- the additional executable-script `fzf-tmux`.
+- the additional executable script `fzf-tmux`.
 
 The installation is real, package-manager -like, because you don't need to
 invoke ZI anymore once installed to use `fzf` (that's because `fzf` is just
@@ -85,7 +83,7 @@ has several advantages:
 3. **Pro:** The installation is much more flexible than a normal package
    manager. Example available degrees of freedom:
 
-   - to install from Git or from release-tarball, or from binary-release file,
+   - to install from Git or from release-tarball, or from a binary-release file,
    - to install via shims or via extending `$PATH`, or by copying to
      `$ZPFX/bin`,
    - to download files and apply patches to the source by using the
@@ -99,10 +97,10 @@ has several advantages:
 5. **Con:** You're somewhat "on your own", with no support from any package
    maintainer.
 
-Thus, summing up 1. with 4., it might be nice/convenient to, for example, have
+Thus, summing up 1. with 4., it might be nice/convenient too, for example, have
 the latest ECS CLI binary installed in the home directory, without using root
 access and always the latest, and – summing up with 2. and 3. – to, for example,
-have always the latest `README` downloaded by an additional ice:
+have always the latest `README` downloaded by additional ice:
 `dl'https://raw.githubusercontent.com/aws/amazon-ecs-cli/master/README.md'` (and
 then to have the `README` converted into a man page by the `remark` Markdown
 processor or other via an `atclone''` ice, as the tool doesn't have any official
@@ -141,7 +139,7 @@ GitHub organization. You can find the available packages [here](https://github.c
 
 ## Adding Your Own Package
 
-1. Contact the author to have the repository at z-shell organization.
+1. Contact the author to have the repository at the Z-Shell organization.
 
 2. Populate the `package.json` – I suggest grabbing the one for `fzf` or
    `doctoc` and doing a few substitutions like `doctoc` → `your-project` and
