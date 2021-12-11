@@ -1,7 +1,3 @@
-# Usage
-
-## Introduction
-
 [Click here to read the introduction to ZI](https://github.com/z-shell/zi/wiki/Introduction).
 It explains basic usage and some of the more unique features of ZI such as the Turbo mode.
 If you're new to ZI we highly recommend you read it at least once.
