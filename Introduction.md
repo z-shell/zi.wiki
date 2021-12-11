@@ -321,10 +321,9 @@ zi wait lucid atload'_zsh_autosuggest_start' light-mode for \
 The syntax is a more concise one. The single command will work exactly the same
 as the previous classic-syntax invocation. It also allows solving some typical
 problems when using ZI, like providing common/default ices for a set of
-plugins or [sourcing multiple
-files](https://z-shell.github.io/zi/wiki/Sourcing-multiple-files/). For more
-information refer to the page dedicated to the new syntax
-([here](https://z-shell.github.io/zi/wiki/The-Syntax/)).
+plugins or [sourcing multiple files](https://z-shell.github.io/zi/wiki/Sourcing-multiple-files/).
+For more information refer to the page dedicated to the new syntax
+([here](The-Syntax/)).
 
 ### Turbo-Loading Sophisticated Prompts
 
@@ -386,10 +385,10 @@ activate different plugins on `cpp`, on `web`, etc.
 **The difference with `wait` is that `load` / `unload` are constantly
 active, not only till first activation.**
 
-Note that for unloading of a plugin to work the plugin needs to be loaded with
+Note that for the unloading of a plugin to work the plugin needs to be loaded with
 tracking (so `zi load …`, not `zi light …`). Tracking causes a slight slowdown, 
 however, this doesn’t influence Zsh startup time when using Turbo mode.
 
-**See also Wiki on [multiple prompts](../Multiple-prompts/).** It contains a
+**See also Wiki on [multiple prompts](/Multiple-prompts/).** It contains a
 more real-world examples of a multi-prompt setup, which is being close to what
 the author uses in his own setup.
