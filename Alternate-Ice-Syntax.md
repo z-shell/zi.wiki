@@ -1,5 +1,3 @@
-# Alternate Ice Syntax
-
 ## The Standard Syntax
 
 The normal way of specifying ices and their values is by concatenating the ice
