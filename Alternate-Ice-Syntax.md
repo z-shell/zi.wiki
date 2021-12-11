@@ -26,7 +26,7 @@ zi wait:1 from:gh-r atload:"print Hello World"
 zi load …
 ```
 
-and also – with conjunction with all of the above – the GNU syntax:
+and also – in conjunction with all of the above – the GNU syntax:
 
 ```zsh
 zi --wait=1 --from=gh-r --atload="print Hello World"
@@ -41,5 +41,6 @@ and have the strings following ice names colorized with a distinct color and
 this way separated from them. However, with the
 [zi/zi-vim-syntax](https://github.com/z-shell/zi-vim-syntax)
 syntax definition this motivation can be superseded with the ZI-specific
-highlighting, at least for Vim. NOTE: the Vim syntax doesn't yet support the
-alternate syntaxes, it will soon (PR welcomed).
+highlighting, at least for Vim. 
+
+> NOTE: the Vim syntax doesn't yet support the alternate syntaxes, it will soon (PR welcomed).
