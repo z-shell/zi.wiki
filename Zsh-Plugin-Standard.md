@@ -124,7 +124,10 @@ plugin.
 To get the plugin’s location, plugins should do:
 
 ```zsh
+0="${ZERO:-${${0:#$ZSH_ARGZERO}:-${(%):-%N}}}"
 0="${${(M)0:#/*}:-$PWD/$0}"
+
+# Then ${0:h} to get plugin’s directory
 ```
 
 The one-line code above will:
