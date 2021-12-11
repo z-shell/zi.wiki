@@ -90,8 +90,7 @@ At a simple level, a plugin:
 1.  Has its directory added to `$fpath` ([Zsh
     documentation](http://zsh.sourceforge.net/Doc/Release/Functions.html#Autoloading-Functions)).
     This is being done either by a plugin manager or by the plugin
-    itself (see [5th section](#indicator) for more information).
-
+    itself (see [section 7](#7-plugin-manager-activity-indicator) for more information).
 2.  Has its first `\*.plugin.zsh` file sourced (or `*.zsh`, `init.zsh`,
     `*.sh`, these are non-standard).
 
