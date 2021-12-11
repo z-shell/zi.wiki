@@ -1,5 +1,3 @@
-## Introduction for syntax
-
 The [Introduction](Introduction/) covers the classic ZI invocation
 syntax, which is:
 
@@ -22,7 +20,7 @@ zi as"null" wait"3" lucid for \
   make"PREFIX=$ZPFX" tj/git-extras
 ```
 
-Above single command installs 6 plugins (Git extension-packages), with the base
+Above single command installs 6 plugins (Git extension packages), with the base
 ices `as"null" wait"3" lucid` that are common to all of the plugins and
 6 plugin-specific add-on ices.
 
