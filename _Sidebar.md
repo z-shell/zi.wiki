@@ -23,7 +23,7 @@
     - [z-a-submods](z-a-submods)
     - [z-a-unscope](https://raw.githubusercontent.com/z-shell/z-a-unscope/main/docs/README.md)
   - [Declare Zsh](declare-zsh)
-  - [Crasis](crisis)
+  - [Crasis](crasis)
   - [ZI Module (zpmod)](ZI-Module)
    
   </details>
