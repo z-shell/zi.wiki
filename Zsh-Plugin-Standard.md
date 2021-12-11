@@ -1,5 +1,3 @@
-# Zsh Plugin Standard Zsh
-
 `v1.1, 08/11/2021`
 
 ---
