@@ -2,8 +2,8 @@
 <summary>Home</summary>
 
 * [Home](Home)
-* [Introduction](Introduction)
   * [Usage](Usage)
+  * [Introduction](Introduction)
   * [The Syntax](For-Syntax)
   * [Commands](ZI-Commands)
   * [Hints & Tips](Hints-&-Tips)
