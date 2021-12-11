@@ -1,10 +1,8 @@
-## Hints and Tips
-
-### Customizing Paths
+## Customizing Paths
 
 Following variables can be set to custom values, before sourcing ZI. The
 previous global variables like `$ZPLG_HOME` have been removed to not pollute
-the namespace – there's single `$ZI` hash instead of `8` string
+the namespace – there's a single `$ZI` hash instead of `8` string
 variables. Please update your dotfiles.
 
 ```zsh
@@ -23,29 +21,29 @@ declare -A ZI  # initial ZI's hash definition, if configuring before loading ZI,
 | ZI[ZCOMPDUMP_PATH]             | Path to `.zcompdump` file, with the file included (i.e. its name can be different)                                                                                                                                                                                                                                                                                                                 |
 | ZI[COMPINIT_OPTS]              | Options for `compinit` call (i.e. done by `zicompinit`), use to pass -C to speed up loading                                                                                                                                                                                                                                                                                                        |
 | ZI[MUTE_WARNINGS]              | If set to `1`, then mutes some of the ZI warnings, specifically the `plugin already registered` warning                                                                                                                                                                                                                                                                                            |
-| ZI[OPTIMIZE_OUT_DISK_ACCESSES] | If set to `1`, then ZI will skip checking if a Turbo-loaded object exists on the disk. By default ZI skips Turbo for non-existing objects (plugins or snippets) to install them before the first prompt – without any delays, during the normal processing of `zshrc`. This option can give a performance gain of about 10 ms out of 150 ms (i.e.: Zsh will start up in 140 ms instead of 150 ms). |
+| ZI[OPTIMIZE_OUT_DISK_ACCESSES] | If set to `1`, then ZI will skip checking if a Turbo-loaded object exists on the disk. By default, ZI skips Turbo for non-existing objects (plugins or snippets) to install them before the first prompt – without any delays, during the normal processing of `zshrc`. This option can give a performance gain of about 10 ms out of 150 ms (i.e.: Zsh will start-up in 140 ms instead of 150 ms). |
 
 
 There is also `$ZPFX`, set by default to `~/.zi/polaris` – a directory
 where software with `Makefile`, etc. can be pointed to, by e.g. `atclone'./configure --prefix=$ZPFX'`.
 
-### Non-GitHub (Local) Plugins
+## Non-GitHub (Local) Plugins
 
-Use `create` subcommand with user name `_local` (the default) to create plugin's
-skeleton in `$ZI[PLUGINS_DIR]`. It will be not connected with GitHub repository
-(because of user name being `_local`). To enter the plugin's directory use `cd` command
-with just plugin's name (without `_local`, it's optional).
+Use `create` subcommand with user name `_local` (the default) to create the plugin's
+skeleton in `$ZI[PLUGINS_DIR]`. It will be not connected with the GitHub repository
+(because of the user name being `_local`). To enter the plugin's directory use `cd` command
+with just the plugin's name (without `_local`, it's optional).
 
-If user name will not be `_local`, then ZI will create repository also on GitHub
-and setup correct repository origin.
+If the user name will not be `_local`, then ZI will create a repository also on GitHub
+and set up the correct repository origin.
 
-### Extending Git
+## Extending Git
 
 There are several projects that provide git extensions. Installing them with
 ZI has many benefits:
 
 - all files are under `$HOME` – no administrator rights needed,
-- declarative setup (like Chef or Puppet) – copying `.zshrc` to different account
+- declarative setup (like Chef or Puppet) – copying `.zshrc` to a different account
   brings also git-related setup,
 - easy update by e.g. `zi update --all`.
 
@@ -70,4 +68,17 @@ zi as"null" wait"1" lucid for \
             z-shell/git-url
 ```
 
-Target directory for installed files is `$ZPFX` (`~/.zi/polaris` by default).
+The target directory for installed files is `$ZPFX` (`~/.zi/polaris` by default).
+
+
+## Disabling System-Wide `compinit` Call (Ubuntu)
+
+  On Ubuntu users might get surprised that e.g. their completions work while they didn't 
+call `compinit` in their `.zshrc`. That's because the function is being called in `/etc/zshrc`. 
+To disable this call – what is needed to avoid the slowdown and if the user loads 
+any completion-equipped plugins, i.e. almost on 100% – add the following lines to `~/.zshenv`:
+
+```zsh
+# Skip the not really helping Ubuntu global compinit
+skip_global_compinit=1
+```
