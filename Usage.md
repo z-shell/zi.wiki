@@ -259,7 +259,7 @@ zi snippet OMZP::fd/_fd
 </details>
 
 <details>
-<summary><b>Migration from Prezto</b></summary>
+<summary><b> Migration from Prezto </b></summary>
 
 **Basic**
 
