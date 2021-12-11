@@ -24,8 +24,7 @@ Above single command installs 6 plugins (Git extension packages), with the base
 ices `as"null" wait"3" lucid` that are common to all of the plugins and
 6 plugin-specific add-on ices.
 
-<details>
-<summary> Ice Modifiers </summary>
+## Ice Modifiers
 
 Following `ice` modifiers are to be
 [passed](https://github.com/z-shell/zi/wiki/Alternate-Ice-Syntax/) to `zi ice ...` to
@@ -39,8 +38,6 @@ appropriate Wiki page for an extended explanation.
 
 You may safely assume given ice works with both plugins and snippets unless
 explicitly stated otherwise.
-
-</details>
 
 <details>
 <summary> Cloning options </summary>
@@ -94,7 +91,9 @@ explicitly stated otherwise.
 | `lucid`  | <div align="justify" style="text-align: justify;">Skip `Loaded ...` message under prompt for `wait`, etc. loaded plugins (a subset of `silent`).</div>                                                                                                                                                                                                              |
 | `notify` | <div align="justify" style="text-align: justify;">Output given message under-prompt after successfully loading a plugin/snippet. In case of problems with the loading, output a warning message and the return code. If starts with `!` it will then always output the given message. Hint: if the message is empty, then it will just notify about problems.</div> |
 
-## Completions
+</details>
+<details>
+<summary> Completions </summary>
 
 |    Modifier     | Description                                                                                                                                                                                                                              |
 | :-------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
