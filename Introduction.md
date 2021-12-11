@@ -17,7 +17,7 @@ zi load z-shell/H-S-MW
 zi light zsh-users/zsh-syntax-highlighting
 ```
 
-Above commands show two ways of basic plugin loading. <code>load </code> causes reporting to
+The above commands show two ways of basic plugin loading. <code>load </code> causes reporting to
 be enabled – you can track what plugin does, view the information with `zi report {plugin-spec}` and then also unload the plugin with `zi unload {plugin-spec}`. `light` is a significantly faster loading without tracking and
 reporting, by using which user resigns of the ability to view the plugin report
 and to unload it.
@@ -29,7 +29,7 @@ and to unload it.
 
 To load Oh My Zsh and Prezto plugins, use `snippet` feature. Snippets are single
 files downloaded by `curl`, `wget`, etc. (an automatic detection of the download
-tool is being performed) directly from URL. For example:
+tool is being performed) directly from the URL. For example:
 
 ```zsh
 zi snippet 'https://github.com/robbyrussell/oh-my-zsh/raw/master/plugins/git/git.plugin.zsh'
@@ -44,12 +44,12 @@ zi snippet PZT::modules/helper/init.zsh
 ```
 
 Moreover, snippets support Subversion protocol, supported also by Github. This
-allows to load snippets that are multi-file (for example, a Prezto module can
+allows loading snippets that are multi-file (for example, a Prezto module can
 consist of two or more files, e.g. `init.zsh` and `alias.zsh`). Default files
 that will be sourced are: `*.plugin.zsh`, `init.zsh`, `*.zsh-theme`:
 
 ```zsh
-# URL points to directory
+# URL points to a directory
 zi ice svn
 zi snippet PZT::modules/docker
 ```
@@ -65,12 +65,12 @@ gives profits in performance of `ZI`, it is really fast and also compact
 
 The command `zi ice` provides ice-modifiers for single next command (see
 the README subsection
-[**ice-modifiers**](https://github.com/z-shell/zi#ice-modifiers)). The
-logic is that "ice" is something something that’s added (e.g. to a drink or a
+[**ice-modifiers**](https://github.com/z-shell/zi/wiki#ice-modifiers)). The
+logic is that "ice" is something that’s added (e.g. to a drink or a
 coffee) – and in the ZI sense this means that ice is a modifier added to
 the next ZI command, and also something that melts (so it doesn’t last
 long) – and in the ZI use it means that the modifier lasts for only single
-next ZI command. Using one other ice-modifier "**pick**" user can
+next ZI command. Using one other ice-modifier "**pick**" users can
 explicitly **select the file to source**:
 
 ```zsh
@@ -81,8 +81,8 @@ zi snippet PZT::modules/git
 Content of ice-modifier is simply put into `"…"`, `'…'`, or `$'…'`. No
 need for `":"` after ice-mod name (although it's allowed, so as the equal sign
 `=`, so e.g. `pick="init.zsh"` or `pick=init.zsh` are being correctly
-recognized) . This way editors like `vim` and `emacs` and also
-`zsh-users/zsh-syntax-highlighting` and `z-shell/fast-syntax-highlighting` will
+recognized). This way editors like `vim` and `emacs` and also
+`zsh-users/zsh-syntax-highlighting` and `z-shell/F-Sy-H` will
 highlight contents of ice-modifiers.
 
 ## as"program"
@@ -96,9 +96,9 @@ zi ice as"program" cp"httpstat.sh -> httpstat" pick"httpstat"
 zi light b4b4r07/httpstat
 ```
 
-Above command will add plugin directory to `$PATH`, copy file `httpstat.sh` into
+The above command will add plugin directory to `$PATH`, copy file `httpstat.sh` into
 `httpstat` and add execution rights (`+x`) to the file selected with `pick`,
-i.e. to `httpstat`. Other ice-mod exists, `mv`, which works like `cp` but
+i.e. to `httpstat`. Another ice-mod exists, `mv`, which works like `cp` but
 **moves** a file instead of **copying** it. `mv` is ran before `cp`.
 
 !!!note
@@ -108,7 +108,7 @@ again first delete the plugin or snippet by `zi delete PZT::modules/osx` (for ex
 
 ## atpull"…"
 
-Copying file is safe for doing later updates – original files of repository are
+Copying file is safe for doing later updates – original files of the repository are
 unmodified and `Git` will report no conflicts. However, `mv` also can be used,
 if a proper `atpull` (an ice–modifier ran at **update** of plugin) will be used:
 
@@ -118,19 +118,19 @@ zi ice as"program" mv"httpstat.sh -> httpstat" \
 zi light b4b4r07/httpstat
 ```
 
-If `atpull` starts with exclamation mark, then it will be run before `git pull`,
-and before `mv`. Nevertheless, `atpull`, `mv`, `cp` are ran **only if new
-commits are to be fetched**. So in summary, when user runs `zi update b4b4r07/httpstat` to update this plugin, and there are new commits, what happens
-first is that `git reset --hard` is ran – and it **restores** original
+If `atpull` starts with an exclamation mark, then it will be run before `git pull`,
+and before `mv`. Nevertheless, `atpull`, `mv`, `cp` are run **only if new
+commits are to be fetched**. So in summary, when the user runs `zi update b4b4r07/httpstat` to update this plugin, and there are new commits, what happens
+first is that `git reset --hard` is run – and it **restores** original
 `httpstat.sh`, **then** `git pull` is ran and it downloads new commits (doing
-fast-forward), **then** `mv` is ran again so that the command is `httpstat` not
-`httpstat.sh`. This way the `mv` ice can be used to induce a permanent changes
+fast-forward), **then** `mv` is running again so that the command is `httpstat` not
+`httpstat.sh`. This way the `mv` ice can be used to induce permanent changes
 into the plugin's contents without blocking the ability to update it with `git`
 (or with `subversion` in case of snippets, more on this below at
 [**\*\***](#on_svn_revert)).
 
 !!!note
-**For exclamation mark to not be expanded by Zsh in interactive session, use
+**For exclamation mark to not be expanded by Zsh an interactive session, use
 `'…'` not `"…"` to enclose contents of `atpull` ice-mod.**
 
 ## Snippets-Commands
@@ -169,8 +169,8 @@ zi ice blockf
 zi light zsh-users/zsh-completions
 ```
 
-First command (the `blockf` ice) will block the traditional method of adding
-completions. ZI uses own method (based on symlinks instead of adding a
+The first command (the `blockf` ice) will block the traditional method of adding
+completions. ZI uses its own method (based on symlinks instead of adding a
 number of directories to `$fpath`). ZI will automatically **install**
 completions of a newly downloaded plugin. To uninstall the completions and
 install them again, you would use:
@@ -255,10 +255,10 @@ Snippets too have completions installed by default, like plugins.
 
 ## Turbo Mode (Zsh \>= 5.3)
 
-The ice-mod `wait` allows the user postponing loading of a plugin to the moment
+The ice-mod `wait` allows the user to postpone the loading of a plugin to the moment
 when the processing of `.zshrc` is finished and the first prompt is being shown.
 It is like Windows – during startup, it shows desktop even though it still loads
-data in background. This has drawbacks, but is for sure better than blank screen
+data in the background. This has drawbacks, but is for sure better than a blank screen
 for 10 minutes. And here, in ZI, there are no drawbacks of this approach – no
 lags, freezes, etc. – the command line is fully usable while the plugins are
 being loaded, for any number of plugins.
@@ -267,7 +267,7 @@ being loaded, for any number of plugins.
 **Turbo will speed up Zsh startup by <u>50%–80%</u>. For example, instead of 200 ms, it'll be 40 ms (!)**
 
 Zsh 5.3 or greater is required. To use this Turbo mode add `wait` ice to the
-target plugin in one of following ways:
+target plugin in one of the following ways:
 
 ```zsh
 PS1="READY > "
@@ -277,10 +277,10 @@ zi load halfo/lambda-mod-zsh-theme
 
 This sets plugin `halfo/lambda-mod-zsh-theme` to be loaded `0` seconds after
 `zshrc`. It will fire up after c.a. 1 ms of showing of the basic prompt `READY >`.
-You probably won't load the prompt in such a way, however it is a good example
+You probably won't load the prompt in such a way, however, it is a good example
 in which Turbo can be directly observed.
 
-The exclamation mark causes ZI to reset the prompt after loading plugin – it
+The exclamation mark causes ZI to reset the prompt after loading the plugin – it
 is needed for themes. The same with Prezto prompts, with a longer delay:
 
 ```zsh
@@ -307,10 +307,10 @@ the plugin.
 The ice `lucid` causes the under-prompt message saying `Loaded zsh-users/zsh-autosuggestions` that normally appears for every Turbo-loaded
 plugin to not show.
 
-### A Quick Glance At The [For-Syntax](https://z-shell-github.io/zi/wiki/For-Syntax/)
+### A Quick Glance At The [The-Syntax](https://z-shell-github.io/zi/wiki/The-Syntax/)
 
 This introduction is based on the classic, two-command syntax (`zi ice …; zi load/light/snippet …`) of ZI. However, there's also available a
-recently added so-called _for-syntax_. It is a right moment to take a glance at
+recently added so-called _for-syntax_. It is the right moment to take a glance at
 it, by rewriting the above autosuggestions invocation using it:
 
 ```zsh
@@ -324,7 +324,7 @@ problems when using ZI, like providing common/default ices for a set of
 plugins or [sourcing multiple
 files](https://z-shell.github.io/zi/wiki/Sourcing-multiple-files/). For more
 information refer to the page dedicated to the new syntax
-([here](https://z-shell.github.io/zi/wiki/For-Syntax/)).
+([here](https://z-shell.github.io/zi/wiki/The-Syntax/)).
 
 ### Turbo-Loading Sophisticated Prompts
 
@@ -361,8 +361,8 @@ might be useful for the multi-prompt setup described next.
 
 ## Automatic Load/Unload on Condition
 
-Ices `load` and `unload` allow to define when you want plugins active or
-unactive. For example:
+Ices `load` and `unload` allow defining when you want plugins active or
+inactive. For example:
 
 ```zsh
 # Load when in ~/tmp
@@ -387,10 +387,9 @@ activate different plugins on `cpp`, on `web`, etc.
 active, not only till first activation.**
 
 Note that for unloading of a plugin to work the plugin needs to be loaded with
-tracking (so `zi load …`, not `zi light …`). Tracking causes
-slight slowdown, however this doesn’t influence Zsh startup time when using
-Turbo mode.
+tracking (so `zi load …`, not `zi light …`). Tracking causes a slight slowdown, 
+however, this doesn’t influence Zsh startup time when using Turbo mode.
 
 **See also Wiki on [multiple prompts](../Multiple-prompts/).** It contains a
 more real-world examples of a multi-prompt setup, which is being close to what
-the author uses in own setup.
+the author uses in his own setup.
