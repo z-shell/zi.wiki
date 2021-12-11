@@ -1,27 +1,31 @@
-`v1.1, 08/11/2021`
+`v1.1.5, 08/11/2021`
 
 ---
 
 - [Zsh Plugin Standard Zsh](#zsh-plugin-standard-zsh)
   - [What Is A Zsh Plugin?](#what-is-a-zsh-plugin)
   - [1. Standardized `$0` Handling](#1-standardized-0-handling)
-        - [(**Adoption Status**)](#adoption-status)
+        --- [`adoption status`](#adoption-status)
   - [2. Functions Directory](#2-functions-directory)
-        - [(**Adoption Status**)](#adoption-status-1)
+        - [`Adoption Status`](#adoption-status-1)
   - [3. Binaries Directory](#3-binaries-directory)
-        - [(**Adoption Status**)](#adoption-status-2)
+        - [`Adoption Status`](#adoption-status-2)
   - [4. Unload Function](#4-unload-function)
-        - [(**Adoption Status**)](#adoption-status-3)
+        - [`Adoption Status`](#adoption-status-3)
   - [5. `@zsh-plugin-run-on-unload` Call](#5-zsh-plugin-run-on-unload-call)
-        - [(**Adoption Status**)](#adoption-status-4)
+        - [`Adoption Status`](#adoption-status-4)
   - [6. `@zsh-plugin-run-on-update` Call](#6-zsh-plugin-run-on-update-call)
-        - [(**Adoption Status**)](#adoption-status-5)
+        - [`Adoption Status`](#adoption-status-5)
   - [7. Plugin Manager Activity Indicator](#7-plugin-manager-activity-indicator)
-        - [(**Adoption Status**)](#adoption-status-6)
+        - [`Adoption Status`](#adoption-status-6)
   - [8. Global Parameter With PREFIX For Make, Configure, Etc.](#8-global-parameter-with-prefix-for-make-configure-etc)
-        - [(**Adoption Status**)](#adoption-status-7)
+        - [`Adoption Status`](#adoption-status-7)
   - [9. Global Parameter holding the plugin manager's capabilities](#9-global-parameter-holding-the-plugin-managers-capabilities)
-        - [(**Adoption Status**)](#adoption-status-8)
+        - [`Adoption Status`](#adoption-status-8)
+  
+  <details>
+  <summary> Zsh Plugin-Programming Best Practices </summary>
+
   - [Zsh Plugin-Programming Best Practices](#zsh-plugin-programming-best-practices)
     - [Use Of `add-zsh-hook` To Install Hooks](#use-of-add-zsh-hook-to-install-hooks)
     - [Use Of `add-zle-hook-widget` To Install Zle Hooks](#use-of-add-zle-hook-widget-to-install-zle-hooks)
@@ -37,45 +41,9 @@
     - [Preventing Parameter Pollution](#preventing-parameter-pollution)
     - [Revision History (History Of Updates To The Document)](#revision-history-history-of-updates-to-the-document)
 
-<details>
-<summary> Zsh Plugin-Programming Best Practices </summary>
+  </details>
 
-- [Zsh Plugin Standard Zsh](#zsh-plugin-standard-zsh)
-  - [What Is A Zsh Plugin?](#what-is-a-zsh-plugin)
-  - [1. Standardized `$0` Handling](#1-standardized-0-handling)
-        - [(**Adoption Status**)](#adoption-status)
-  - [2. Functions Directory](#2-functions-directory)
-        - [(**Adoption Status**)](#adoption-status-1)
-  - [3. Binaries Directory](#3-binaries-directory)
-        - [(**Adoption Status**)](#adoption-status-2)
-  - [4. Unload Function](#4-unload-function)
-        - [(**Adoption Status**)](#adoption-status-3)
-  - [5. `@zsh-plugin-run-on-unload` Call](#5-zsh-plugin-run-on-unload-call)
-        - [(**Adoption Status**)](#adoption-status-4)
-  - [6. `@zsh-plugin-run-on-update` Call](#6-zsh-plugin-run-on-update-call)
-        - [(**Adoption Status**)](#adoption-status-5)
-  - [7. Plugin Manager Activity Indicator](#7-plugin-manager-activity-indicator)
-        - [(**Adoption Status**)](#adoption-status-6)
-  - [8. Global Parameter With PREFIX For Make, Configure, Etc.](#8-global-parameter-with-prefix-for-make-configure-etc)
-        - [(**Adoption Status**)](#adoption-status-7)
-  - [9. Global Parameter holding the plugin manager's capabilities](#9-global-parameter-holding-the-plugin-managers-capabilities)
-        - [(**Adoption Status**)](#adoption-status-8)
-  - [Zsh Plugin-Programming Best Practices](#zsh-plugin-programming-best-practices)
-    - [Use Of `add-zsh-hook` To Install Hooks](#use-of-add-zsh-hook-to-install-hooks)
-    - [Use Of `add-zle-hook-widget` To Install Zle Hooks](#use-of-add-zle-hook-widget-to-install-zle-hooks)
-    - [Standard Parameter Naming](#standard-parameter-naming)
-    - [Standard `Plugins` Hash](#standard-plugins-hash)
-    - [Standard Recommended Options](#standard-recommended-options)
-    - [Standard Recommended Variables](#standard-recommended-variables)
-    - [Standard Function Name-Space Prefixes](#standard-function-name-space-prefixes)
-    - [The Problems Solved By The Proposition](#the-problems-solved-by-the-proposition)
-    - [The Proposed Function-Name Prefixes](#the-proposed-function-name-prefixes)
-    - [Example Code Utilizing The Prefixes](#example-code-utilizing-the-prefixes)
-    - [Preventing Function Pollution](#preventing-function-pollution)
-    - [Preventing Parameter Pollution](#preventing-parameter-pollution)
-    - [Revision History (History Of Updates To The Document)](#revision-history-history-of-updates-to-the-document)
-
-</details>
+- [Revision History (History Of Updates To The Document)](#revision-history-history-of-updates-to-the-document)
 
 ---
 
@@ -184,11 +152,14 @@ The assignment uses quoting to make it resilient to a combination of
 so it has to be always working. When you’ll set e.g.: the `zsh`
 emulation in a function, you, in general, don’t have to quote assignments.
 
-##### (**Adoption Status**)
+##### --- `adoption status`
 
-> Plugin managers: [ZI](https://github.com/z-shell/zi), [Zinit](https://github.com/zdharma-continuum), [Zpm](https://github.com/zpm-zsh/zpm),
-> [Zgenom](https://github.com/jandamm/zgenom), Zgen (after and if the
-> [PR](https://github.com/tarjoilija/zgen/pull/124) will be merged).
+   Plugin managers:
+   * [ZI](https://github.com/z-shell/zi)
+   * [Zinit](https://github.com/zdharma-continuum/zinit)
+   * [Zpm](https://github.com/zpm-zsh/zpm)
+   * [Zgenom](https://github.com/jandamm/zgenom)
+   * Zgen (after and if the >[PR](https://github.com/tarjoilija/zgen/pull/124) will be merged).
 
 ## 2. Functions Directory
 
@@ -223,9 +194,13 @@ preserved.
 The existence of the `functions` subdirectory cancels the normal adding of
 the main plugin directory to `$fpath`.
 
-##### (**Adoption Status**)
+##### `Adoption Status`
 
-> Plugin managers: [ZI](https://github.com/z-shell/zi), [Zpm](https://github.com/zpm-zsh/zpm), [Zgenom](https://github.com/jandamm/zgenom).
+    Plugin managers: 
+    * [ZI](https://github.com/z-shell/zi)
+    * [Zinit](https://github.com/zdharma-continuum/zinit)
+    * [Zpm](https://github.com/zpm-zsh/zpm)
+    * [Zgenom](https://github.com/jandamm/zgenom)
 
 ## 3. Binaries Directory
 
@@ -260,9 +235,11 @@ if [[ $PMSPEC != *b* ]] {
 }
 ```
 
-##### (**Adoption Status**)
+##### `Adoption Status`
 
-> Plugin managers: [Zpm](https://github.com/zpm-zsh/zpm), [Zgenom](https://github.com/jandamm/zgenom) (when you set `ZGENOM_AUTO_ADD_BIN=1`).
+    Plugin managers: 
+    * [Zpm](https://github.com/zpm-zsh/zpm)
+    * [Zgenom](https://github.com/jandamm/zgenom) (when you set `ZGENOM_AUTO_ADD_BIN=1`).
 
 ## 4. Unload Function
 
@@ -280,7 +257,7 @@ loading a plugin are possible to undo only by a dedicated function.
 However, an interesting compromise approach is available – to withdraw
 only the special effects of loading a plugin via the dedicated,
 plugin-provided function and leave the rest to the plugin manager. The
-value of such an approach is that maintaining psuch function (if it is to
+value of such an approach is that maintaining such function (if it is to
 withdraw **all** plugin side-effects) can be a daunting task requiring
 constant monitoring of it during the plugin development process.
 
@@ -288,28 +265,29 @@ Note that the unload function should contain `unfunction $0` (or better
 `unfunction kalc_plugin_unload` etc., for compatibility with the
 `*_argzero` options), to also delete the function itself.
 
-##### (**Adoption Status**)
+##### `Adoption Status`
 
-1.  One plugin manager, ZI, implements plugin unloading and calls the
-    function.
+    Plugin managers: 
+    * [ZI](https://github.com/z-shell/zi)
+    * [Zinit](https://github.com/zdharma-continuum/zinit)
 
-2.  Multiple plugins:
+    Multiple plugins:
 
-    - `romkatv/powerlevel10k`, is
+    * `romkatv/powerlevel10k`, is
       [using](https://github.com/romkatv/powerlevel10k/blob/f17081ca/internal/p10k.zsh#L5390)
       the function to execute a specific task: shutdown of the binary,
       background [gitstatus](https://github.com/romkatv/gitstatus)
       demon, with a very good results,
 
-    - `agkozak/agkozak-zsh-prompt` is
+    * `agkozak/agkozak-zsh-prompt` is
       [using](https://github.com/agkozak/agkozak-zsh-prompt/blob/ed228952d68fea6d5cad3beee869167f76c59606/agkozak-zsh-prompt.plugin.zsh#L992-L1039)
       the function to completely unload the prompt,
 
-    - `agkozak/zsh-z` is
+    * `agkozak/zsh-z` is
       [using](https://github.com/agkozak/zsh-z/blob/16fba5e9d5c4b650358d65e07609dda4947f97e8/zsh-z.plugin.zsh#L680-L698)
       the function to completly unload the plugin,
 
-    - `agkozak/zhooks` is
+    * `agkozak/zhooks` is
       [using](https://github.com/agkozak/zhooks/blob/628e1e3b8373bf31c26cb154f71c16ebe9d13b51/zhooks.plugin.zsh#L75-L82)
       the function to completely unload the plugin.
 
@@ -329,14 +307,14 @@ the `eval` built in the same order as they are passed to the call.
 The code should be executed in the plugin’s directory, in the current
 shell.
 
-The mechanism thus provides another way, side to the [unload
-function](#unload-fun), for the plugin to participate in the process of
+The mechanism thus provides another way, side to the [unload function](#unload-fun), for the plugin to participate in the process of
 unloading it.
 
-##### (**Adoption Status**)
+##### `Adoption Status`
 
-It’s a recent addition to the standard and only one plugin manager,
-ZI, implements it.
+    Plugin-managers:
+    * [ZI](https://github.com/z-shell/zi)
+    * [Zinit](https://github.com/zdharma-continuum/zinit)
 
 ## 6. `@zsh-plugin-run-on-update` Call
 
@@ -354,10 +332,11 @@ the update of the plugin. The execution of the code should be done by the
 The code should be executed in the plugin’s directory, possibly in a
 subshell **after downloading any new commits** to the repository.
 
-##### (**Adoption Status**)
+##### `Adoption Status`
 
-It’s a recent addition to the standard and only one plugin manager,
-ZI, implements it.
+    Plugin-managers:
+    * [ZI](https://github.com/z-shell/zi)
+    * [Zinit](https://github.com/zdharma-continuum)
 
 ## 7. Plugin Manager Activity Indicator
 
@@ -393,14 +372,18 @@ plugin manager. The code uses the wrapping braces around variables
 option and the quoting around `${0:h}` to make it compatible with the
 `SH_WORD_SPLIT` option.
 
-##### (**Adoption Status**)
+##### `Adoption Status`
 
-1.  Plugin managers: [ZI](https://github.com/z-shell/zi), [Zinit](https://github.com/zdharma-continuum), [Zpm](https://github.com/zpm-zsh/zpm),
-    [Zgenom](https://github.com/jandamm/zgenom), Zgen (after and if the
-    [PR](https://github.com/tarjoilija/zgen/pull/124) will be merged).
+    Plugin managers: 
+    * [ZI](https://github.com/z-shell/zi)
+    * [Zinit](https://github.com/zdharma-continuum/zinit)
+    * [Zpm](https://github.com/zpm-zsh/zpm)
+    * [Zgenom](https://github.com/jandamm/zgenom)
+    * [Zcomet](https://github.com/agkozak/zcomet)
+    * Zgen (after and if the [PR](https://github.com/tarjoilija/zgen/pull/124) will be merged).
 
-2.  Plugins: [GitHub
-    search](https://github.com/search?q=if+%22zsh_loaded_plugins%22&type=Code)
+    Plugins: 
+    * [GitHub search](https://github.com/search?q=if+%22zsh_loaded_plugins%22&type=Code)
 
 ## 8. Global Parameter With PREFIX For Make, Configure, Etc.
 
@@ -432,9 +415,13 @@ No-narration facts-list related to `$ZPFX`:
 
 6.  `zplug … hook-build:"make PREFIX=$PFX install"`
 
-##### (**Adoption Status**)
+##### `Adoption Status`
 
-> Plugin managers: [ZI](https://github.com/z-shell/zi), [Zinit](https://github.com/zdharma-continuum), [Zpm](https://github.com/zpm-zsh/zpm), [Zgenom](https://github.com/jandamm/zgenom).
+    Plugin managers: 
+    * [ZI](https://github.com/z-shell/zi)
+    * [Zinit](https://github.com/zdharma-continuum/zinit)
+    * [Zpm](https://github.com/zpm-zsh/zpm)
+    * [Zgenom](https://github.com/jandamm/zgenom)
 
 ## 9. Global Parameter holding the plugin manager's capabilities
 
@@ -474,9 +461,13 @@ if [[ $PMSPEC != *f* ]] {
 }
 ```
 
-##### (**Adoption Status**)
+##### `Adoption Status`
 
-> Plugin managers: [ZI](https://github.com/z-shell/zi), [Zinit](https://github.com/zdharma-continuum), [Zpm](https://github.com/zpm-zsh/zpm), [Zgenom](https://github.com/jandamm/zgenom).
+    Plugin managers: 
+    * [ZI](https://github.com/z-shell/zi)
+    * [Zinit](https://github.com/zdharma-continuum/zinit)
+    * [Zpm](https://github.com/zpm-zsh/zpm)
+    * [Zgenom](https://github.com/jandamm/zgenom)
 
 ## Zsh Plugin-Programming Best Practices
 
@@ -812,8 +803,8 @@ even more.
 
 ### Revision History (History Of Updates To The Document)
 
-- v1.1.5, 06/11/2020: Changed the `$0=…` assignment to a more
-- straightforward one
+```
+- v1.1.5, 06/11/2020: Changed the `$0=…` assignment to a more straightforward one
 - v1.1.1, 21/02/2020: Added `Binaries Directory` section
 - v1.1, 21/02/2020: Changed the handler-function prefix character to `→`
 - v1.09, 01/29/2020: 1/ Added `Standard Parameter Naming` section
@@ -828,8 +819,7 @@ even more.
 - v0.98, 10/25/2019: 3/ Added `Preventing Function Pollution` section
 - v0.98, 10/25/2019: 4/ Added `Preventing Parameter Pollution` section
 - v0.97, 10/23/2019: Added `Standard Recommended Options` section
-- v0.96, 10/23/2019: Added `@zsh-plugin-run-on-unload` and
-- `@zsh-plugin-run-on-update` calls
+- v0.96, 10/23/2019: Added `@zsh-plugin-run-on-unload` and `@zsh-plugin-run-on-update` calls
 - v0.95, 07/31/2019: Plugin unload function `*_unload_plugin` -→ `*_plugin_unload`
 - v0.94, 07/20/2019: Add initial version of the best practices section
 - v0.93, 07/20/2019: 1/ Add the second line to the `$0` handling.
@@ -838,5 +828,6 @@ even more.
 - v0.92, 07/14/2019: 2/ Suggest that $ZPFX is optional.
 - v0.91, 06/02/2018: Fix the link to the PDF for Github.
 - v0.9, 12/12/2017: Remove ZERO references (wrong design), add TOC.
+```
 
 Reminder: The date format that uses slashes is `MM/DD/YYYY`.
