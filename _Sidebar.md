@@ -1,5 +1,5 @@
 - [Home](Home)
-- [Usage](Usage)
+  - [Usage](Usage)
   - [Introduction](Introduction)
   - [The Syntax](The-Syntax)
   - [Commands](ZI-Commands)
@@ -7,9 +7,17 @@
 
 - [Packages](ZI-Packages)
 - [Annexes](Annexes)
+  - [z-a-bin-gem-node](z-a-bin-gem-node)
+  - [z-a-meta-plugins](z-a-meta-plugins)
+  - [z-a-patch-dl](z-a-patch-dl)
+  - [z-a-man](z-a-man)
+  - [z-a-test](z-a-test)
+  - [z-a-submods](z-a-submods)
+  - [z-a-eval](z-a-eval)
+  - [z-a-rust](z-a-rust)
 
-    <details open="open">
-    <summary> Use Cases </summary>
+<details open="open">
+<summary> Use Cases </summary>
 
   - [Gallery](GALLERY)
   - [Minimal Setup](Example-Minimal-Setup)
@@ -19,7 +27,7 @@
   - [Compiling Programs](Compiling-programs)
   - [Profiling Plugins](Profiling-plugins)
 
-  </details>
+</details>
 
 ---
 
