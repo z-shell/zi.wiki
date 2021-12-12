@@ -1,5 +1,3 @@
-# Example Minimal Setup
-
 ```zsh
 zi wait lucid light-mode for \
   atinit"zicompinit; zicdreplay" \
@@ -14,7 +12,7 @@ zi wait lucid light-mode for \
 - `lucid` – silence the under-prompt messages ("`Loaded {name of the plugin}`"),
 - `light-mode` – load the plugin in `light` mode, in which the tracking of
   plugin (i.e. activity report gathering, accessible via the `zi report {plugin-spec}` subcommand) is being disabled; note that for Turbo mode, the
-  performance gains are almost `0`, so in this mode you can load all plugins
+  performance gains are almost `0`, so in this mode, you can load all plugins
   with the tracking, i.e.: the `light-mode` ice can be removed from the
   command,
 - `atpull''` – execute after updating the plugin – the command in the ice will
@@ -27,7 +25,7 @@ zi wait lucid light-mode for \
   `compdef` function, so it must be ran before issuing the taken-over
   `compdef`s with `zicdreplay`),
 - syntax-highlighting plugins (like
-  [**fast-syntax-highlighting**](https://github.com/z-shell/fast-syntax-highlighting)
+  [**F-Sy-H**](https://github.com/z-shell/F-Sy-H)
   or
   [**zsh-syntax-highlighting**](https://github.com/zsh-users/zsh-syntax-highlighting))
   theoretically expect to be loaded last, even after the completion
@@ -41,7 +39,7 @@ zi wait lucid light-mode for \
   user experience.
 
 The same setup but without using Turbo mode (i.e. no `wait''` ice) and without
-the [for-syntax](https://z-shell.github.io/zi/wiki/For-Syntax/):
+the [The-Syntax](https://github.com/zi/wiki/The-Syntax/):
 
 ```zsh
 zi ice blockf atpull'zi creinstall -q .'
@@ -50,7 +48,7 @@ zi light zsh-users/zsh-completions
 autoload compinit
 compinit
 
-zi light z-shell/fast-syntax-highlighting
+zi light z-shell/F-Sy-H
 
 zi light zsh-users/zsh-autosuggestions
 ```
@@ -58,5 +56,3 @@ zi light zsh-users/zsh-autosuggestions
 Without Turbo the syntax-highlighting plugin can be loaded at the end, as it
 doesn't make any difference (the prompt will appear after loading all objects,
 anyway).
-
-[]( vim:set ft=markdown tw=80: )
