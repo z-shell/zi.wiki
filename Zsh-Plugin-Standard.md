@@ -807,7 +807,6 @@ even more.
 
 ### Revision History (History Of Updates To The Document)
 
-```
 - v1.1.5, 06/11/2020: Changed the `$0=…` assignment to a more straightforward one
 - v1.1.1, 21/02/2020: Added `Binaries Directory` section
 - v1.1, 21/02/2020: Changed the handler-function prefix character to `→`
@@ -832,6 +831,6 @@ even more.
 - v0.92, 07/14/2019: 2/ Suggest that $ZPFX is optional.
 - v0.91, 06/02/2018: Fix the link to the PDF for Github.
 - v0.9, 12/12/2017: Remove ZERO references (wrong design), add TOC.
-```
+
 
 Reminder: The date format that uses slashes is `MM/DD/YYYY`.
