@@ -1,21 +1,25 @@
-- [Home](Home)
+#### [Home](Home)
   - [Usage](Usage)
   - [Introduction](Introduction)
   - [The Syntax](The-Syntax)
   - [Commands](ZI-Commands)
   - [Hints & Tips](Hints-&-Tips)
 
-- [Packages](ZI-Packages)
-- [Annexes](Annexes)
-  - [z-a-bin-gem-node](z-a-bin-gem-node)
-  - [z-a-meta-plugins](z-a-meta-plugins)
-  - [z-a-patch-dl](z-a-patch-dl)
-  - [z-a-man](z-a-man)
-  - [z-a-test](z-a-test)
-  - [z-a-submods](z-a-submods)
-  - [z-a-eval](z-a-eval)
-  - [z-a-rust](z-a-rust)
+<details open="open">
+<summary> Ecosystem </summary>
 
+  - [Packages](ZI-Packages)
+  - [Annexes](Annexes)
+    - [z-a-bin-gem-node](z-a-bin-gem-node)
+    - [z-a-meta-plugins](z-a-meta-plugins)
+    - [z-a-patch-dl](z-a-patch-dl)
+    - [z-a-man](z-a-man)
+    - [z-a-test](z-a-test)
+    - [z-a-submods](z-a-submods)
+    - [z-a-eval](z-a-eval)
+    - [z-a-rust](z-a-rust)
+
+</details>
 <details open="open">
 <summary> Use Cases </summary>
 
