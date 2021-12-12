@@ -3,9 +3,9 @@
 
 It can be tiring to:
 
-1. Constantly, over and over collect some new interesting plugins to install/load.
-2. Over and over reconstruct the new findings on the new machines.
-3. Constantly extend and tweak the ice list of each plugin, so that it's hard on
+- Constantly, over and over collect some new interesting plugins to install/load.
+- Over and over reconstruct the new findings on the new machines.
+- Constantly extend and tweak the ice list of each plugin, so that it's hard on
    the eyes, especially for an outsider.
 
 ## Meta Plugins Annex basics 
