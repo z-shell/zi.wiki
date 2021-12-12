@@ -1,6 +1,4 @@
-## What Are They?
-
-They are [extensions](https://github.com/z-shell/z-annexes) which can be simply added to increase functionality.
+## Available annexes:
 
 - [z-a-bin-gem-node](z-a-bin-gem-node)
 - [z-a-meta-plugins](z-a-meta-plugins)
@@ -10,6 +8,10 @@ They are [extensions](https://github.com/z-shell/z-annexes) which can be simply 
 - [z-a-submods](z-a-submods)
 - [z-a-eval](z-a-eval)
 - [z-a-rust](z-a-rust)
+
+## What Are They?
+
+They are [extensions](https://github.com/z-shell/z-annexes) which can be simply added to increase functionality.
 
 ## What Can They Do?
 
