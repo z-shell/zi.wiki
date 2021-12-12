@@ -1,12 +1,20 @@
 - Meta plugins have the curated, optimal ice lists automatically applied. 
 - It's possible to create our own group of plugins by opening a new issue on [annexes](https://github.com/z-shell/z-annexes) repository. All plugins can be installed with a single command line in your .zshrc file.
 
+**Notes:** 
+- Before using meta plugins, a meta-plugins annex have to be installed. (`zi light-mode for z-a-meta-plugins`)
+- Prefix `@` used to avoid syntax conflicts. Example: `zi light-mode for @<meta-group-name>`  
+
 It can be tiring to:
 
 - Constantly, over and over collect some new interesting plugins to install/load.
 - Over and over reconstruct the new findings on the new machines.
 - Constantly extend and tweak the ice list of each plugin, so that it's hard on
    the eyes, especially for an outsider.
+
+
+***
+
 
 ## Meta Plugins Annex basics 
 
@@ -27,14 +35,12 @@ Other unique benefits of the Meta-Plugins annex:
 
 ## The list of the currently available meta-plugin groups
 
-> **Note:** Before using meta plugins, meta-plugins annex have to be installed. (`zi light-mode for z-a-meta-plugins`)
-
 ### Annexes
 
 > Consisting of: 1) [z-shell/z-a-unscope](https://github.com/z-shell/z-a-unscope), 2) [z-shell/z-a-readurl](https://github.com/z-shell/z-a-readurl), 3) [z-shell/z-a-patch-dl](https://github.com/z-shell/z-a-patch-dl), 4) [z-shell/z-a-rust](https://github.com/z-shell/z-a-rust), 5) [z-shell/z-a-submods](https://github.com/z-shell/z-a-submods), 6) [z-shell/z-a-bin-gem-node](https://github.com/z-shell/z-a-bin-gem-node).                                                                                 
 
 ```zsh
-zi light-mode for annexes
+zi light-mode for @annexes
 ```
 
 ### Annexes + Console
@@ -42,7 +48,7 @@ zi light-mode for annexes
 > Consisting of: 1) [z-shell/zi-console](https://github.com/z-shell/zi-console), 2) [z-shell/z-a-unscope](https://github.com/z-shell/z-a-unscope), 3) [z-shell/z-a-readurl](https://github.com/z-shell/z-a-readurl), 4) [z-shell/z-a-patch-dl](https://github.com/z-shell/z-a-patch-dl), 5) [z-shell/z-a-rust](https://github.com/z-shell/z-a-rust), 6) [z-shell/z-a-submods](https://github.com/z-shell/z-a-submods), 7) [z-shell/z-a-bin-gem-node](https://github.com/z-shell/z-a-bin-gem-node).                                                                                                                                                                                                                                                                                                                                                                                             
 
 ```zsh
-zi light-mode for annexes+con
+zi light-mode for @annexes+con
 ```
 
 ### Zsh-users
@@ -50,7 +56,7 @@ zi light-mode for annexes+con
 > Consisting of: 1) [zsh-users/zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting), 2) [zsh-users/zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions), 3) [zsh-users/zsh-completions](https://github.com/zsh-users/zsh-completions).                                                                                                                                                                                                                        
 
 ```zsh
-zi light-mode for zsh-users
+zi light-mode for @zsh-users
 ```
 
 ### Zsh-users + Fast syntax 
@@ -58,7 +64,7 @@ zi light-mode for zsh-users
 > Consisting of: 1) [z-shell/F-Sy-H](https://github.com/z-shell/F-Sy-H), 2) [zsh-users/zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions), 3) [zsh-users/zsh-completions](https://github.com/zsh-users/zsh-completions).                                                                                                                                                                                                                                                                    
 
 ```zsh
-zi light-mode for zsh-users+fast
+zi light-mode for @zsh-users+fast
 ```
 
 ###  Z-Shell 
@@ -66,7 +72,7 @@ zi light-mode for zsh-users+fast
 > Consisting of: 1) [z-shell/F-Sy-H](https://github.com/z-shell/F-Sy-H), 2) [z-shell/H-S-MW](https://github.com/z-shell/H-S-MW), 3) [z-shell/zsh-diff-so-fancy](https://github.com/z-shell/zsh-diff-so-fancy).                                                                                                                                                                                                                                                                                                 
 
 ```zsh
-zi light-mode for z-shell
+zi light-mode for @z-shell
 ```
 
 ###  Z-Shell secondary 
@@ -74,7 +80,7 @@ zi light-mode for z-shell
 > Consisting of: 1) [z-shell/zconvey](https://github.com/z-shell/zconvey), 2) [z-shell/zui](https://github.com/z-shell/zui), 3) [z-shell/zflai](https://github.com/z-shell/zflai).                                                                                                                                                                                                                                                                                                                    
 
 ```zsh
-zi light-mode for z-shell2
+zi light-mode for @z-shell2
 ```
                                                                                                                                                                                                                                                                   
 ### Molovo
@@ -84,7 +90,15 @@ zi light-mode for z-shell2
 ```zsh
 zi light-mode for @molovo
 ```
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+
+### Romkatv
+
+> Consisting of: 1) [romkatv/powerlevel10k](https://github.com/romkatv/powerlevel10k).
+
+```zsh
+zi light-mode for @romkatv
+```
+                                                                                                                                                                                                                                                                                                                                                                                                                                                      
 ### Sharkdp
 
 > Consisting of: 1) [sharkdp/fd](https://github.com/sharkdp/fd), 2) [sharkdp/bat](https://github.com/sharkdp/bat), 3) [sharkdp/hexyl](https://github.com/sharkdp/hexyl), 4) [sharkdp/hyperfine](https://github.com/sharkdp/hyperfine), 5) [sharkdp/vivid](https://github.com/sharkdp/vivid).
@@ -98,7 +112,7 @@ zi light-mode for @sharkdp
 > Consisting of: 1) [dircolors-material](https://github.com/z-shell/dircolors-material) (**package**), 2) [sharkdp/fd](https://github.com/sharkdp/fd), 3) [sharkdp/bat](https://github.com/sharkdp/bat), 4) [sharkdp/hexyl](https://github.com/sharkdp/hexyl), 5) [sharkdp/hyperfine](https://github.com/sharkdp/hyperfine), 6) [sharkdp/vivid](https://github.com/sharkdp/vivid) , 7) [ogham/exa](https://github.com/ogham/exa), 8) [BurntSushi/ripgrep](https://github.com/BurntSushi/ripgrep), 9) [jonas/tig](https://github.com/jonas/tig)  
 
 ```zsh
-zi light-mode for console-tools
+zi light-mode for @console-tools
 ```
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
 ### Fuzzy 
@@ -107,7 +121,7 @@ zi light-mode for console-tools
 
 
 ```zsh
-zi light-mode for fuzzy
+zi light-mode for @fuzzy
 ```
 
 ### Fuzzy Source
@@ -115,7 +129,7 @@ zi light-mode for fuzzy
 > Consisting of: 1) fzf-go, 2) [fzy](https://github.com/z-shell/fzy), 3) skim-cargo, 4) peco-go.
 
 ```zsh
-zi light-mode for fuzzy-src
+zi light-mode for @fuzzy-src
 ```
 
 ### Extentend Git
@@ -124,7 +138,7 @@ zi light-mode for fuzzy-src
 
 
 ```zsh
-zi light-mode for rust-utils
+zi light-mode for @rust-utils
 ```
 
 ### Rust utilities
@@ -132,7 +146,7 @@ zi light-mode for rust-utils
 > Consisting of: 1) rust-toolchain, 2) cargo-extensions.
 
 ```zsh
-zi light-mode for rust-utils
+zi light-mode for @rust-utils
 ```
 
 ### Prezto
@@ -140,22 +154,22 @@ zi light-mode for rust-utils
 > Consisting of: 1) PZTM::archive, 2) PZTM::directory, 3) PZTM::utility.
 
 ```zsh
-zi light-mode for prezto                      
+zi light-mode for @prezto                      
 ```
 
 ### Combine multiple groups
 
 ```zsh
 zi light-mode for z-shell/z-a-meta-plugins \
-    annexes console-tools \
-    zsh-users+fast ext-git
+    @annexes @console-tools \
+    @zsh-users+fast @ext-git
 ```
 
 ### Install example of 22 plugins
 
 ```zsh
 # Installs a total of 22 plugins
-zi for annexes zsh-users+fast console-tools fuzzy
+zi for @annexes @zsh-users+fast @console-tools @fuzzy
 ```
 
 #### Not fully supported yet:
