@@ -1,8 +1,8 @@
 #### [Home](Home)
-  - [Usage](Usage)
   - [Introduction](Introduction)
-  - [The Syntax](The-Syntax)
-  - [Commands](ZI-Commands)
+    - [Usage](Usage)
+    - [The Syntax](The-Syntax)
+    - [Commands](ZI-Commands)
   - [Hints & Tips](Hints-&-Tips)
 
 <details open="open">
