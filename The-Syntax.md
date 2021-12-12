@@ -1,3 +1,6 @@
+**Related:** 
+- [zi-vim-syntax](https://github.com/z-shell/zi-vim-syntax)
+
 The [Introduction](Introduction/) covers the classic ZI invocation
 syntax, which is:
 
