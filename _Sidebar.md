@@ -38,8 +38,8 @@
 <details open="open">
 <summary> Various Documents </summary>
 
+- [ZI Code Documentation](Code-Documentation)
 - [Zsh Plugin Standard](Zsh-Plugin-Standard)
 - [Zsh Native Scripting Handbook](Zsh-Native-Scripting-Handbook)
-- [ZI Code Documentation](Code-Documentation)
 
 </details>
