@@ -10,6 +10,6 @@
   - [`additional.zsh`](https://github.com/z-shell/zi/blob/main/lib/zsh/additional.zsh) -  Support functions for additional extensions.
 
 - Changes in the code automatically updated every `Thursday 4:30 UTC` and can be viewed at [docs](https://github.com/z-shell/docs) repository:
-  - [Asciidoc](https://github.com/z-shell/docs/tree/main/docs/code/asciidoc)
+  - [Asciidoc](https://github.com/z-shell/docs/tree/main/code/zsdoc/asciidoc)
   - [PDF](https://github.com/z-shell/docs/tree/main/code/zsdoc/pdf)
   - [HTML](https://github.com/z-shell/docs/tree/main/code/zsdoc/html)
