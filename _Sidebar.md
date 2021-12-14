@@ -18,6 +18,8 @@
     - [z-a-submods](z-a-submods)
     - [z-a-eval](z-a-eval)
     - [z-a-rust](z-a-rust)
+  - Modules
+    - [zpmod](https://github.com/z-shell/zi/wiki/Zsh-module-zpmod)
 
 </details>
 <details open="open">
