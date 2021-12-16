@@ -22,5 +22,5 @@
 
 #### Knowledge Base
 
-- [Zsh Plugin Standard](Zsh-Plugin-Standard)
+- [Zsh Plugin Standard](Zsh-Native-Scripting-Handbook.adoc)
 - [Zsh Native Scripting Handbook](Zsh-Native-Scripting-Handbook)
