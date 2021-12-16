@@ -20,7 +20,7 @@
 - 📦[Packages](Packages)
 - 💠[Annexes](Annexes)
 
-#### 🔖Knowledge Base
+#### 🔖 Knowledge Base
 
 - [Zsh Plugin Standard](Zsh-Plugin-Standard)
 - [Zsh Native Scripting Handbook](Zsh-Native-Scripting-Handbook)
