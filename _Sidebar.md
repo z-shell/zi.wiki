@@ -1,6 +1,6 @@
-#### [Home](Home)
-
-- [**Introduction**](Introduction)
+#### :house: [Home](Home)
+:house: 
+:bulb:   [**Introduction**](Introduction)
   - [Usage](Usage)
   - [Hints & Tips](Hints-&-Tips)
 - [**Commands**](Commands)
@@ -20,7 +20,7 @@
 - [Packages](Packages)
 - [Annexes](Annexes)
 
-#### Knowledge Base :note-caption:
+#### :book: Knowledge Base
 
 - [Zsh Plugin Standard](Zsh-Plugin-Standard)
 - [Zsh Native Scripting Handbook](Zsh-Native-Scripting-Handbook)
