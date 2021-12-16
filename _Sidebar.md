@@ -1,4 +1,4 @@
-#### [Home](Home)
+### [Home](Home)
 
 - 💡 [**Introduction**](Introduction)
   - [Usage](Usage)
